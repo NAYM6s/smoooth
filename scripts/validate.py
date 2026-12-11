@@ -16,7 +16,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build import CONFIG_NAME  # noqa: E402
+from build import CONFIG_NAME, REPO_CDN  # noqa: E402
 
 
 def check_no_control_chars(path: Path, text: str) -> None:
@@ -223,10 +223,73 @@ def validate_agent_docs() -> None:
     print(f"[ok] Antigravity workspace files ({len(targets)} files) validated")
 
 
+def validate_surge_detached() -> None:
+    routing_url = f"{REPO_CDN}/Surge/{CONFIG_NAME}-Routing.dconf"
+
+    # 1. Validate remote detached routing core
+    dconf = ROOT / "Surge" / f"{CONFIG_NAME}-Routing.dconf"
+    dtext = dconf.read_text(encoding="utf-8")
+    check_no_control_chars(dconf, dtext)
+    check_no_secrets(dconf, dtext)
+    assert dtext.startswith(f"#!MANAGED-CONFIG {routing_url} interval=86400 strict=false\n"), (
+        f"{dconf}: missing or mismatched #!MANAGED-CONFIG header"
+    )
+    assert not re.search(r"^\[MITM\]\s*$", dtext, re.M), f"Forbidden [MITM] section in {dconf}"
+    for forbidden in ("policy-path", "bypass-tun", ".mrs", ".yaml", "GEOSITE,"):
+        assert forbidden not in dtext, f"Forbidden token '{forbidden}' in {dconf}"
+
+    pg_sec = dtext[dtext.index("\n[Proxy Group]\n"):dtext.index("\n[Rule]\n")]
+    rule_sec = dtext[dtext.index("\n[Rule]\n"):]
+
+    groups = []
+    for line in pg_sec.splitlines():
+        s = line.strip()
+        if s and not s.startswith("#") and "=" in s:
+            groups.append(s.split("=", 1)[0].strip())
+    assert len(groups) == 33, f"Expected 33 visible groups in {dconf}, got {len(groups)}"
+    assert len(groups) == len(set(groups)), f"Duplicate group in {dconf}"
+
+    valid_policies = set(groups) | {"DIRECT", "REJECT", "订阅节点"}
+    for line in pg_sec.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#") or "=" not in s:
+            continue
+        _, rhs = s.split("=", 1)
+        rm = re.search(r"policy-regex-filter=([^,]+)", rhs)
+        if rm:
+            re.compile(rm.group(1).strip())
+        for p in [x.strip() for x in rhs.split(",")[1:]]:
+            if "=" in p:
+                continue
+            assert p in valid_policies, f"Unknown group member '{p}' in {dconf}: {s}"
+
+    for line in rule_sec.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#") or s.startswith("["):
+            continue
+        parts = [x.strip() for x in s.split(",")]
+        target = parts[1] if parts[0] == "FINAL" else parts[2]
+        assert target in valid_policies, f"Unknown target '{target}' in {dconf}: {s}"
+
+    print(f"[ok] Surge/{CONFIG_NAME}-Routing.dconf ({len(groups)} visible groups)")
+
+    # 2. Validate minimal local private shell
+    local_conf = ROOT / "Surge" / f"{CONFIG_NAME}-Local.conf"
+    ltext = local_conf.read_text(encoding="utf-8")
+    check_no_control_chars(local_conf, ltext)
+    check_no_secrets(local_conf, ltext)
+    assert "policy-path=<YOUR_SUBSCRIPTION_URL>" in ltext, f"{local_conf}: missing sanitized placeholder"
+    assert "[MITM]" in ltext and "enable = false" in ltext, f"{local_conf}: MITM must default to disabled"
+    include_count = ltext.count(f"#!include {routing_url}")
+    assert include_count == 4, f"{local_conf}: expected 4 #!include directives, found {include_count}"
+    print(f"[ok] Surge/{CONFIG_NAME}-Local.conf (4 remote #!include sections)")
+
+
 def main() -> None:
     validate_rulesets()
     validate_clash()
     validate_conf(f"Surge/{CONFIG_NAME}.conf", is_shadowrocket=False)
+    validate_surge_detached()
     validate_conf(f"Shadowrocket/{CONFIG_NAME}.conf", is_shadowrocket=True)
     validate_flclash()
     sgm = ROOT / "Surge" / f"{CONFIG_NAME}-Rules.sgmodule"

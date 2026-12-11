@@ -12,8 +12,9 @@
 - Auto-patches `skip-cert-verify: true` for known relay domains (`gomiedns.com`, `gocmydns.com`, `paolu.co`) while keeping self-hosted nodes strict.
 - Dynamically prunes empty region groups via `filterExisting()` and falls back safely to `["DIRECT"]` on empty subscriptions.
 
-## Surge iOS & Mac (`Surge/Smoooth<VER>.conf` & `Surge/Smoooth<VER>-Rules.sgmodule`)
-- Sanitized template (`policy-path=<YOUR_SUBSCRIPTION_URL>`, `[MITM] enable = false`).
+## Surge iOS & Mac (`Surge/Smoooth<VER>.conf`, `Smoooth<VER>-Local.conf`, `Smoooth<VER>-Routing.dconf`, `Smoooth<VER>-Rules.sgmodule`)
+- Detached Profile mode (recommended, Surge iOS 5.22+ / Mac 6.9+): `Smoooth<VER>-Local.conf` holds only `订阅节点` (`policy-path=<YOUR_SUBSCRIPTION_URL>`) and local `[MITM]` (`enable = false`), loading `[General]`, `[Host]`, 33 `[Proxy Group]`s, and `[Rule]` from remote `Smoooth<VER>-Routing.dconf` via `#!include`.
+- Standalone template (`Smoooth<VER>.conf`): all-in-one sanitized fallback (`policy-path=<YOUR_SUBSCRIPTION_URL>`, `[MITM] enable = false`).
 - `ipv6 = false`, `ipv6-vif = disabled`, `udp-policy-not-supported-behaviour = REJECT`, `tun-excluded-routes` (never `bypass-tun`).
 - Native `.list` `RULE-SET` lines with `,no-resolve,update-interval=86400`; ends with `FINAL,漏网之鱼,dns-failed`.
 

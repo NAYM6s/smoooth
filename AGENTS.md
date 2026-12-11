@@ -14,7 +14,7 @@ Do **not** manually edit generated files under `rules/`, `Clash/`, `FlClash/`, `
    - `sources/Software.txt` -> Software download/update & desktop process routing (`软件分流`, default `DIRECT`; `PROCESS-NAME` is auto-stripped for Shadowrocket)
    - `sources/IPCheck.txt` -> IP/DNS leak detection sites (`IP检测`, default `节点选择`; `DOMAIN`/`DOMAIN-SUFFIX` entries are also auto-injected into Clash/FlClash `dns.nameserver-policy`)
 2. **Generator & Validator (`scripts/`):**
-   - `scripts/build.py`: Generates all `rules/{Clash,Surge,Shadowrocket}/*`, all 4 client configs (`Smoooth0.9.0.*`), and `Surge/Smoooth0.9.0-Rules.sgmodule`. Automatically removes stale versioned artifacts.
+   - `scripts/build.py`: Generates all `rules/{Clash,Surge,Shadowrocket}/*`, all 4 client configs (`Smoooth0.9.0.*`), Surge detached profile files (`Surge/Smoooth0.9.0-Local.conf` + `Surge/Smoooth0.9.0-Routing.dconf`), and `Surge/Smoooth0.9.0-Rules.sgmodule`. Automatically removes stale versioned artifacts.
    - `scripts/validate.py`: Enforces zero control characters, secret leak guard, YAML/regex validity, 1:1 provider-rule parity, client format purity, and FlClash JS Node.js runtime tests.
 3. **CI/CD (`.github/workflows/`):**
    - `build.yml`: Runs on pushes to `sources/**` or `scripts/**`, builds, validates, auto-commits artifacts (`[skip ci]`), and purges jsDelivr CDN caches.

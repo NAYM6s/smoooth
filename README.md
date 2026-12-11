@@ -18,7 +18,9 @@ Multi-client proxy routing configurations and automated release pipeline for **C
 | **Clash Verge Rev / Mihomo / Stash** | Global override (YAML) | `https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Clash/Smoooth0.9.0.yml` |
 | **FlClash** | Override script (JS) | `https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/FlClash/Smoooth0.9.0.js` |
 | **Shadowrocket** | Remote configuration (`.conf`) | `https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Shadowrocket/Smoooth0.9.0.conf` |
-| **Surge (iOS & Mac)** | Sanitized full template (bring your own subscription) | `https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth0.9.0.conf` |
+| **Surge (iOS & Mac)** | Minimal local private shell (Detached Profile, recommended) | `https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth0.9.0-Local.conf` |
+| **Surge (iOS & Mac)** | Remote detached routing core (`#!include` target) | `https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth0.9.0-Routing.dconf` |
+| **Surge (iOS & Mac)** | Standalone sanitized full template (all-in-one) | `https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth0.9.0.conf` |
 | **Surge (iOS & Mac)** | Custom ruleset sync module (`.sgmodule`) | `https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth0.9.0-Rules.sgmodule` |
 
 ### Standalone Custom Ruleset URLs
@@ -52,9 +54,13 @@ Multi-client proxy routing configurations and automated release pipeline for **C
 - Make sure **Global Routing** is set to **Config**, and enable **UDP Forwarding** under **Settings -> UDP**.
 
 ### 4. Surge (iOS & Mac)
-- **Initial setup:** Download `Surge/Smoooth0.9.0.conf` locally (enable iCloud Drive sync in Surge to share between Mac and iOS), replace `<YOUR_SUBSCRIPTION_URL>` under `[Proxy Group]` with your own subscription URL, and keep/generate your MITM certificate locally.
-- **Automatic rule updates:** All custom rules inside `Surge/Smoooth0.9.0.conf` reference this repository's `rules/Surge/*.list` (`update-interval=86400`), so future edits to `sources/` sync automatically without modifying your local subscription config.
-- **Ruleset module only:** If you already maintain your own Surge profile and only want to sync the custom rulesets, install `Smoooth0.9.0-Rules.sgmodule` under **Modules**.
+- **Option A — Detached Profile (Recommended, Surge iOS 5.22+ / Mac 6.9+):**
+  - Download `Surge/Smoooth0.9.0-Local.conf` locally (sync between Mac & iOS via iCloud Drive), replace `<YOUR_SUBSCRIPTION_URL>` on the single `订阅节点` line with your personal subscription URL, and configure your local `[MITM]` CA certificate on-device.
+  - All `[General]`, `[Host]`, 33 `[Proxy Group]` definitions, and `[Rule]` sections are loaded remotely via `#!include` from `Surge/Smoooth0.9.0-Routing.dconf` (`#!MANAGED-CONFIG`, 24-hour auto-update). Future rule, regex, or proxy-group updates sync remotely without ever touching your local subscription URL or MITM certificate.
+- **Option B — Standalone Full Template (All-in-One):**
+  - Download `Surge/Smoooth0.9.0.conf` locally, replace `<YOUR_SUBSCRIPTION_URL>` under `[Proxy Group]`, and keep your MITM certificate locally. Custom rules still auto-sync daily via `rules/Surge/*.list`.
+- **Option C — Ruleset Module Only:**
+  - If you already maintain your own Surge profile (with `软件分流`, `IP检测`, and `香港银行` groups) and only want to sync the custom rulesets, install `Smoooth0.9.0-Rules.sgmodule` under **Modules**.
 
 ---
 
