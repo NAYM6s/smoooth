@@ -1,0 +1,60 @@
+name: Build, Validate & Purge CDN
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'sources/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js (for FlClash JS runtime test)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install PyYAML for strict YAML parsing
+        run: pip install pyyaml
+
+      - name: Build all platform rulesets & configs
+        run: python3 scripts/build.py
+
+      - name: Run multi-client validation & secret guard
+        run: python3 scripts/validate.py
+
+      - name: Commit & push generated artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A rules/ Clash/ Surge/ FlClash/ Shadowrocket/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: auto-build multi-client configs [skip ci]"
+            git push
+          fi
+
+      - name: Purge jsDelivr CDN cache for instant updates
+        run: |
+          while IFS= read -r f; do
+            echo "Purging https://purge.jsdelivr.net/gh/NAYM6s/smoooth@main/${f}"
+            curl -fsS "https://purge.jsdelivr.net/gh/NAYM6s/smoooth@main/${f}" || true
+            echo ""
+          done < <(find Clash FlClash Surge Shadowrocket rules -type f | sort)

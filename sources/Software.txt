@@ -1,0 +1,37 @@
+# ============================================================
+# 软件分流源规则 (Single Source of Truth)
+# 修改本文件并推送到 main 分支，GitHub Actions 自动构建并刷新 CDN 缓存：
+#   - rules/Clash/Software.yaml
+#   - rules/Surge/Software.list
+#   - rules/Shadowrocket/Software.list（自动过滤 iOS 不支持的 PROCESS-NAME）
+#
+# 说明：「软件分流」策略组默认走 DIRECT（可在客户端随时切换代理节点），
+# 适合统一管理软件更新源、大体积安装包下载站与桌面端进程分流。
+# ============================================================
+
+# 开发工具与软件更新镜像
+DOMAIN,download.jetbrains.com
+DOMAIN-SUFFIX,vscode-cdn.net
+DOMAIN,update.code.visualstudio.com
+DOMAIN,vscode.download.prss.microsoft.com
+DOMAIN,download.microsoft.com
+DOMAIN,ntservicepack.microsoft.com
+
+# Apple 系统更新与大文件缓存
+DOMAIN,swcdn.apple.com
+DOMAIN,updates-cdn.cdn-apple.com
+DOMAIN,osxapps.itunes.apple.com
+
+# 游戏平台大文件下载 CDN
+DOMAIN-SUFFIX,steamcontent.com
+DOMAIN,blzddist1-a.akamaihd.net
+
+# 常用远控与效率工具（可按需增删）
+DOMAIN-SUFFIX,todesk.com
+DOMAIN-SUFFIX,oray.com
+DOMAIN-SUFFIX,sunlogin.net
+
+# 桌面端进程分流示例（取消注释即可生效；build.py 会自动从 Shadowrocket 版剔除 PROCESS-NAME）：
+# PROCESS-NAME,Thunder
+# PROCESS-NAME,Transmission
+# PROCESS-NAME,qbittorrent

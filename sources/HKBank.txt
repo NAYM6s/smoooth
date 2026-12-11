@@ -1,0 +1,51 @@
+# ============================================================
+# 香港银行分流源规则 (Single Source of Truth)
+# 修改本文件并推送到 main 分支，GitHub Actions 自动构建并刷新 CDN 缓存：
+#   - rules/Clash/HKBank.yaml
+#   - rules/Surge/HKBank.list
+#   - rules/Shadowrocket/HKBank.list
+# 支持语法：DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD / IP-CIDR
+# ============================================================
+
+# 民生银行香港 (CMBC HK)
+DOMAIN-SUFFIX,cmbc.com.hk
+DOMAIN,hk.cmbc.com.cn
+
+# 汇丰银行 (HSBC HK / Global / PayMe)
+DOMAIN-SUFFIX,hsbc.com.hk
+DOMAIN-SUFFIX,hsbc.com
+DOMAIN-SUFFIX,hsbcnet.com
+DOMAIN-SUFFIX,hsbc.co.uk
+
+# 众安银行 (ZA Bank)
+DOMAIN-SUFFIX,za.group
+DOMAIN-SUFFIX,zabank.com.hk
+DOMAIN-SUFFIX,zatech.com
+
+# 中银香港 (BOCHK)
+DOMAIN-SUFFIX,bochk.com
+DOMAIN-SUFFIX,bochkonline.com
+DOMAIN-SUFFIX,bocgroup.com
+DOMAIN-SUFFIX,boci.com.hk
+
+# 恒生银行 (Hang Seng Bank)
+DOMAIN-SUFFIX,hangseng.com
+DOMAIN-SUFFIX,hangseng.com.hk
+
+# 理慧银行 (Livi Bank)
+DOMAIN-SUFFIX,livibank.com
+
+# 其他常用香港传统银行与虚拟银行
+DOMAIN-SUFFIX,sc.com
+DOMAIN-SUFFIX,hkbea.com
+DOMAIN-SUFFIX,cmbwinglungbank.com
+DOMAIN-SUFFIX,icbcasia.com
+DOMAIN-SUFFIX,asia.ccb.com
+DOMAIN-SUFFIX,citibank.com.hk
+DOMAIN-SUFFIX,cncbinternational.com
+DOMAIN-SUFFIX,antbank.hk
+DOMAIN-SUFFIX,airstarbank.com
+DOMAIN-SUFFIX,mox.com
+DOMAIN-SUFFIX,welab.bank
+DOMAIN-SUFFIX,fusionbank.com
+DOMAIN-SUFFIX,paob.com.hk

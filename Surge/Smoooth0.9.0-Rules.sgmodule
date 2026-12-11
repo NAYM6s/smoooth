@@ -1,0 +1,11 @@
+#!name=smoooth 自定义规则同步模块
+#!desc=为本地 Surge 配置自动同步 NAYM6s/smoooth 的「软件分流」「IP检测」「香港银行」规则集（不覆盖本地订阅链接与 MITM 证书）
+#!system=ios,macos
+#!url=https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth0.9.0-Rules.sgmodule
+
+# 使用前提：你的本地 Surge 配置中需已存在「软件分流」「IP检测」「香港银行」三个策略组
+
+[Rule]
+RULE-SET,https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/rules/Surge/Software.list,软件分流,no-resolve,update-interval=86400
+RULE-SET,https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/rules/Surge/IPCheck.list,IP检测,no-resolve,update-interval=86400
+RULE-SET,https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/rules/Surge/HKBank.list,香港银行,no-resolve,update-interval=86400

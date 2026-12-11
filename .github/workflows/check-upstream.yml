@@ -1,0 +1,54 @@
+name: Weekly Upstream Ruleset Health Check
+
+on:
+  schedule:
+    # 每周一北京时间 08:00 自动巡检上游规则链接可用性
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check-urls:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify external upstream ruleset URLs return HTTP 200
+        run: |
+          python3 - <<'PY'
+          import re, sys, urllib.request
+          from pathlib import Path
+
+          files = (
+              list(Path("Clash").glob("*.yml"))
+              + list(Path("Surge").glob("*.conf"))
+              + list(Path("Shadowrocket").glob("*.conf"))
+          )
+          assert files, "No client config files found!"
+          urls = set()
+          for f in files:
+              for m in re.findall(r"https://cdn\.jsdelivr\.net/gh/[^\s,\"']+", f.read_text(encoding="utf-8")):
+                  if "NAYM6s/smoooth" in m or "fluentui-emoji" in m or "PolicyGroupIcons" in m:
+                      continue
+                  urls.add(m.rstrip(","))
+
+          failed = []
+          for u in sorted(urls):
+              req = urllib.request.Request(u, method="HEAD", headers={"User-Agent": "smoooth-ci"})
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      print(f"[200] {u}")
+              except Exception as e:
+                  print(f"[ERR] {u} -> {e}", file=sys.stderr)
+                  failed.append((u, str(e)))
+
+          if failed:
+              print(f"Found {len(failed)} broken upstream URLs!", file=sys.stderr)
+              sys.exit(1)
+          print(f"All {len(urls)} external upstream URLs are healthy.")
+          PY
