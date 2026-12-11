@@ -7,7 +7,7 @@
 
 Visible order (1 to 33):
 1. `节点选择` (default: `自动选择`)
-2. `自动选择` (`url-test`, tolerance 50, excludes info/high-multiplier/rate-limited/special/minor regions)
+2. `自动选择` (`url-test`, tolerance 50, excludes info/minor regions)
 3. `手动切换` (`select`, excludes info nodes)
 4. `Broker` (default: `🇭🇰 香港节点`)
 5. `香港银行` (default: `DIRECT`)

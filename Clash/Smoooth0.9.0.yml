@@ -152,7 +152,7 @@ proxy-groups:
     type: url-test
     include-all-proxies: true
     exclude-type: "Direct"
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[3\.0\]|\[5\.0\]|\[10\.0\]|\[A-|限速|特殊|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -487,7 +487,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -500,7 +500,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇺🇸|🇺🇲|美国|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|rack'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[5\.0\]|\[10\.0\]|限速|特殊)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 150
@@ -513,7 +513,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇹🇼|🇼🇸|台湾|台灣|台|新北|彰化|\bTW\b|\bTWN\b|Taiwan|Taipei'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -526,7 +526,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇸🇬|新加坡|坡|狮城|新国|\bSG\b|\bSGP\b|Singapore'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -539,7 +539,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速|特殊)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -552,7 +552,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇰🇷|韩国|韓|韩|首尔|\bKR\b|\bKOR\b|Korea'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -573,7 +573,7 @@ proxy-groups:
     type: url-test
     include-all-proxies: true
     exclude-type: "Direct"
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[3\.0\]|\[5\.0\]|\[10\.0\]|\[A-|限速|特殊|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50

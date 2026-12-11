@@ -223,7 +223,7 @@ proxy-groups:
     type: url-test
     include-all-proxies: true
     exclude-type: "Direct"
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[3\.0\]|\[5\.0\]|\[10\.0\]|\[A-|限速|特殊|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -558,7 +558,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -571,7 +571,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇺🇸|🇺🇲|美国|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|rack'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[5\.0\]|\[10\.0\]|限速|特殊)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 150
@@ -584,7 +584,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇹🇼|🇼🇸|台湾|台灣|台|新北|彰化|\bTW\b|\bTWN\b|Taiwan|Taipei'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -597,7 +597,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇸🇬|新加坡|坡|狮城|新国|\bSG\b|\bSGP\b|Singapore'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -610,7 +610,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速|特殊)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -623,7 +623,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
     filter: '(?i)🇰🇷|韩国|韓|韩|首尔|\bKR\b|\bKOR\b|Korea'
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -644,7 +644,7 @@ proxy-groups:
     type: url-test
     include-all-proxies: true
     exclude-type: "Direct"
-    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[3\.0\]|\[5\.0\]|\[10\.0\]|\[A-|限速|特殊|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)'
+    exclude-filter: '(?i)(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)'
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -1083,7 +1083,7 @@ __NS_POLICY_ENTRIES__,
     .map((p) => String(p.name));
 
   const infoRegex = /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i;
-  const autoExcludeRegex = /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[3\.0\]|\[5\.0\]|\[10\.0\]|\[A-|限速|特殊|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)/i;
+  const autoExcludeRegex = /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)/i;
 
   const cleanAllNodes = allProxyNames.filter((n) => !infoRegex.test(n));
   const autoNodes = allProxyNames.filter((n) => !autoExcludeRegex.test(n));
@@ -1098,42 +1098,42 @@ __NS_POLICY_ENTRIES__,
     {
       name: "🇭🇰 香港节点",
       include: /(🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 50,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/hk.png",
     },
     {
       name: "🇺🇲 美国节点",
       include: /(🇺🇸|🇺🇲|美国|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|rack)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[5\.0\]|\[10\.0\]|限速|特殊)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 150,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/us.png",
     },
     {
       name: "🇹🇼 台湾节点",
       include: /(🇹🇼|🇼🇸|台湾|台灣|台|新北|彰化|\bTW\b|\bTWN\b|Taiwan|Taipei)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 50,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/cn.png",
     },
     {
       name: "🇸🇬 狮城节点",
       include: /(🇸🇬|新加坡|坡|狮城|新国|\bSG\b|\bSGP\b|Singapore)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 50,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/sg.png",
     },
     {
       name: "🇯🇵 日本节点",
       include: /(🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速|特殊)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 50,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/jp.png",
     },
     {
       name: "🇰🇷 韩国节点",
       include: /(🇰🇷|韩国|韓|韩|首尔|\bKR\b|\bKOR\b|Korea)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 50,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/kr.png",
     },
@@ -1583,7 +1583,7 @@ doh.pub = server:119.29.29.29"""
 def _surge_visible_proxy_groups() -> str:
     return r"""# 1. 核心调度组
 节点选择 = select, 自动选择, 🇭🇰 香港节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🌍 其他地区, 手动切换, DIRECT, icon-url=https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rocket/3D/rocket_3d.png
-自动选择 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[3\.0\]|\[5\.0\]|\[10\.0\]|\[A-|限速|特殊|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Recycling%20symbol/3D/recycling_symbol_3d.png
+自动选择 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Recycling%20symbol/3D/recycling_symbol_3d.png
 手动切换 = select, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*$, icon-url=https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rocket/3D/rocket_3d.png
 
 # 2. 金融业务组
@@ -1618,12 +1618,12 @@ China Max = select, DIRECT, icon-url=https://cdn.jsdelivr.net/gh/microsoft/fluen
 漏网之鱼 = select, 节点选择, 手动切换, 🇭🇰 香港节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🌍 其他地区, DIRECT, icon-url=https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fish/3D/fish_3d.png
 
 # 6. 地区自动测速组
-🇭🇰 香港节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速)).*(🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/hk.png
-🇺🇲 美国节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[5\.0\]|\[10\.0\]|限速|特殊)).*(🇺🇸|🇺🇲|美国|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|rack).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=150, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/us.png
-🇹🇼 台湾节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)).*(🇹🇼|🇼🇸|台湾|台灣|台|新北|彰化|\bTW\b|\bTWN\b|Taiwan|Taipei).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/cn.png
-🇸🇬 狮城节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)).*(🇸🇬|新加坡|坡|狮城|新国|\bSG\b|\bSGP\b|Singapore).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/sg.png
-🇯🇵 日本节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速|特殊)).*(🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/jp.png
-🇰🇷 韩国节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)).*(🇰🇷|韩国|韓|韩|首尔|\bKR\b|\bKOR\b|Korea).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/kr.png
+🇭🇰 香港节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/hk.png
+🇺🇲 美国节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇺🇸|🇺🇲|美国|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|rack).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=150, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/us.png
+🇹🇼 台湾节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇹🇼|🇼🇸|台湾|台灣|台|新北|彰化|\bTW\b|\bTWN\b|Taiwan|Taipei).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/cn.png
+🇸🇬 狮城节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇸🇬|新加坡|坡|狮城|新国|\bSG\b|\bSGP\b|Singapore).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/sg.png
+🇯🇵 日本节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/jp.png
+🇰🇷 韩国节点 = url-test, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇰🇷|韩国|韓|韩|首尔|\bKR\b|\bKOR\b|Korea).*$, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, icon-url=https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/kr.png
 🌍 其他地区 = select, include-other-group="订阅节点", policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|🇭🇰|🇯🇵|🇸🇬|🇺🇸|🇺🇲|🇹🇼|🇼🇸|🇰🇷|港|香港|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|新加坡|狮城|美国|台湾|台灣|新北|彰化|韩国|首尔|韓國|\bHK\b|\bHKG\b|\bJP\b|\bJPN\b|\bSG\b|\bSGP\b|\bUS\b|\bUSA\b|\bTW\b|\bTWN\b|\bKR\b|\bKOR\b|Hong[ -]?Kong|Japan|Tokyo|Osaka|Singapore|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|Taiwan|Taipei|Korea|rack)).*$, icon-url=https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Globe%20showing%20americas/3D/globe_showing_americas_3d.png"""
 
 
@@ -1829,7 +1829,7 @@ always-real-ip = *.lan, *.local, *.msftconnecttest.com, *.msftncsi.com, pool.ntp
 [Proxy Group]
 # 1. 核心调度组
 节点选择 = select, 自动选择, 🇭🇰 香港节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🌍 其他地区, 手动切换, PROXY, DIRECT, policy-select-name=自动选择
-自动选择 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[3\.0\]|\[5\.0\]|\[10\.0\]|\[A-|限速|特殊|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)).*$
+自动选择 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)).*$
 手动切换 = select, PROXY, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*$
 
 # 2. 金融业务组
@@ -1864,12 +1864,12 @@ China Max = select, DIRECT, policy-select-name=DIRECT
 漏网之鱼 = select, 节点选择, 手动切换, 🇭🇰 香港节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🌍 其他地区, PROXY, DIRECT, policy-select-name=节点选择
 
 # 6. 地区自动测速组
-🇭🇰 香港节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速)).*(🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong).*$
-🇺🇲 美国节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=150, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[5\.0\]|\[10\.0\]|限速|特殊)).*(🇺🇸|🇺🇲|美国|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|rack).*$
-🇹🇼 台湾节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)).*(🇹🇼|🇼🇸|台湾|台灣|台|新北|彰化|\bTW\b|\bTWN\b|Taiwan|Taipei).*$
-🇸🇬 狮城节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)).*(🇸🇬|新加坡|坡|狮城|新国|\bSG\b|\bSGP\b|Singapore).*$
-🇯🇵 日本节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速|特殊)).*(🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka).*$
-🇰🇷 韩国节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)).*(🇰🇷|韩国|韓|韩|首尔|\bKR\b|\bKOR\b|Korea).*$
+🇭🇰 香港节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong).*$
+🇺🇲 美国节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=150, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇺🇸|🇺🇲|美国|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|rack).*$
+🇹🇼 台湾节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇹🇼|🇼🇸|台湾|台灣|台|新北|彰化|\bTW\b|\bTWN\b|Taiwan|Taipei).*$
+🇸🇬 狮城节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇸🇬|新加坡|坡|狮城|新国|\bSG\b|\bSGP\b|Singapore).*$
+🇯🇵 日本节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka).*$
+🇰🇷 韩国节点 = url-test, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, timeout=5, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)).*(🇰🇷|韩国|韓|韩|首尔|\bKR\b|\bKOR\b|Korea).*$
 🌍 其他地区 = select, policy-regex-filter=(?i)^(?!.*(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|🇭🇰|🇯🇵|🇸🇬|🇺🇸|🇺🇲|🇹🇼|🇼🇸|🇰🇷|港|香港|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|新加坡|狮城|美国|台湾|台灣|新北|彰化|韩国|首尔|韓國|\bHK\b|\bHKG\b|\bJP\b|\bJPN\b|\bSG\b|\bSGP\b|\bUS\b|\bUSA\b|\bTW\b|\bTWN\b|\bKR\b|\bKOR\b|Hong[ -]?Kong|Japan|Tokyo|Osaka|Singapore|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|Taiwan|Taipei|Korea|rack)).*$
 
 [Rule]

@@ -154,7 +154,7 @@ const main = (config) => {
     .map((p) => String(p.name));
 
   const infoRegex = /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i;
-  const autoExcludeRegex = /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[3\.0\]|\[5\.0\]|\[10\.0\]|\[A-|限速|特殊|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)/i;
+  const autoExcludeRegex = /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|俄罗斯|俄羅斯|印度|印尼|尼日利亚|阿根廷|土耳其|巴西|墨西哥|沙特|迪拜|越南|菲律宾|泰国|马来西亚|澳洲|澳大利亚|新西兰|英国|德国|法国|意大利|加拿大)/i;
 
   const cleanAllNodes = allProxyNames.filter((n) => !infoRegex.test(n));
   const autoNodes = allProxyNames.filter((n) => !autoExcludeRegex.test(n));
@@ -169,42 +169,42 @@ const main = (config) => {
     {
       name: "🇭🇰 香港节点",
       include: /(🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 50,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/hk.png",
     },
     {
       name: "🇺🇲 美国节点",
       include: /(🇺🇸|🇺🇲|美国|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|rack)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[1\.5\]|\[2\.0\]|\[5\.0\]|\[10\.0\]|限速|特殊)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 150,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/us.png",
     },
     {
       name: "🇹🇼 台湾节点",
       include: /(🇹🇼|🇼🇸|台湾|台灣|台|新北|彰化|\bTW\b|\bTWN\b|Taiwan|Taipei)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 50,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/cn.png",
     },
     {
       name: "🇸🇬 狮城节点",
       include: /(🇸🇬|新加坡|坡|狮城|新国|\bSG\b|\bSGP\b|Singapore)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 50,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/sg.png",
     },
     {
       name: "🇯🇵 日本节点",
       include: /(🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|\[2\.0\]|\[3\.0\]|限速|特殊)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 50,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/jp.png",
     },
     {
       name: "🇰🇷 韩国节点",
       include: /(🇰🇷|韩国|韓|韩|首尔|\bKR\b|\bKOR\b|Korea)/i,
-      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website|2x|3x|5x|10x|限速|特殊)/i,
+      exclude: /(官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website)/i,
       tolerance: 50,
       icon: "https://cdn.jsdelivr.net/gh/pengchujin/tower@425b0a7acce67b19f442d01a0722c2ae4cf8a477/Rulesets/PolicyGroupIcons/ac7e0eb3259eb62aa6100c435607e2fe03896a97/kr.png",
     },
