@@ -6,3 +6,5 @@ __pycache__/
 *.local.yml
 *.local.yaml
 *.secret.*
+
+/.local-backups/

@@ -1,6 +1,6 @@
 ---
 name: smoooth-release
-description: Bump the Smoooth config version number (for example from 0.9.0 to 0.9.1 or 1.0.0), regenerate all versioned client files, update README links, validate, and prepare a clean Git release commit. Use when the user asks to bump version, cut a new release, or rename Smoooth config outputs.
+description: Bump the Smoooth config version number, regenerate all versioned client files, update README links, validate, and prepare a clean Git release commit. Use when the user asks to bump version, cut a new release, or rename Smoooth config outputs.
 ---
 
 # smoooth-release
@@ -9,18 +9,17 @@ Cut a new versioned release of all Smoooth client configurations cleanly.
 
 ## Steps
 
-1. **Confirm target version:** Ask or confirm the new version string (e.g., `0.9.1` -> outputs `Smoooth0.9.1.*`).
-2. **Update `scripts/build.py`:**
-   - Change `VERSION = "<old>"` to `VERSION = "<new>"`.
-   - Update the module docstring filenames to match.
-3. **Update `README.md` and `AGENTS.md`:**
-   - Replace old `Smoooth<old>` URLs and references with `Smoooth<new>`.
-4. **Rebuild and validate:**
+1. **Confirm target version:** Ask or confirm the new version string.
+2. **Prepare the version directory.** Use `versions/<version>/` and keep `VERSION` in `scripts/settings.py` consistent with the directory name. Start from the active sources, scripts, templates, tests and dependency files, without carrying over generated outputs or their manifest.
+3. **Update release paths.** Align the workflow, README links, and AGENTS.md with the new release. Keep only the current release in the published tree. Preserve private files and Git history.
+4. **Rebuild and validate** from the new version directory.
    ```bash
    python3 scripts/build.py
    python3 scripts/validate.py
+   python3 -m unittest discover -s tests
+   python3 scripts/build.py --check
    ```
-   Confirm `scripts/build.py` removed old versioned files from `Clash/`, `FlClash/`, `Surge/`, and `Shadowrocket/`, and `validate.py` printed `ALL VALIDATIONS PASSED!`.
+   Confirm `ALL VALIDATIONS PASSED!` and check the new manifest. The builder does not delete older directories.
 5. **Commit & push (with user confirmation):**
    - Check `git status` to verify old versioned files show as deleted/renamed and new ones as added.
    - Commit with `chore(release): bump to Smoooth<new>` and push to `origin main`.

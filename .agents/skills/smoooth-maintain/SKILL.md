@@ -16,9 +16,11 @@ Load on demand when modifying groups, regexes, or client-specific syntax:
 
 ## Workflow
 
+Run commands from the active release directory linked in the repository README.
+
 1. **Classify the requested change:**
    - **Custom domain/process edit (`HKBank`, `Software`, `IPCheck`):** Edit `sources/HKBank.txt`, `sources/Software.txt`, or `sources/IPCheck.txt`.
-   - **Structural edit (new policy group, new upstream ruleset, regex/multiplier tweak, DNS/TUN parameter):** Edit `scripts/build.py` across all four client builders (`build_clash_yml`, `build_flclash_js`, `build_surge_conf`, `build_shadowrocket_conf`), keeping `build_surge_module` aligned if custom groups change.
+   - **Structural edit (new policy group, new upstream ruleset, regex/multiplier tweak, DNS/TUN parameter):** Edit `scripts/groups.py`, `scripts/routing.py`, `scripts/network.py` or the relevant client template. Keep the Surge rules module aligned with the shared routes.
 2. **Rebuild all artifacts:**
    ```bash
    python3 scripts/build.py

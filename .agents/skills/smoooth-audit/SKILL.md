@@ -9,6 +9,8 @@ Run a comprehensive health and anti-leak audit on the Smoooth repository.
 
 ## Steps
 
+Run commands from the active release directory linked in the repository README.
+
 1. **Run local validator:**
    ```bash
    python3 scripts/validate.py

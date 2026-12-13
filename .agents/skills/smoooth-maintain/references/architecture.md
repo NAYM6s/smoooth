@@ -38,11 +38,11 @@ Visible order (1 to 33):
 30. `🇸🇬 狮城节点` (`url-test`, tolerance 50)
 31. `🇯🇵 日本节点` (`url-test`, tolerance 50)
 32. `🇰🇷 韩国节点` (`url-test`, tolerance 50)
-33. `🌍 其他地区` (`select`, negative lookahead excluding 6 major regions + info nodes)
+33. `🌍 其他地区` (`select`, excludes all six major regions and subscription metadata)
 
 ## 2. Mainstream Upstream Rule Sources (via jsDelivr CDN)
 
-- **Self-hosted custom (`NAYM6s/smoooth@main/rules/`):** `Software`, `IPCheck`, `HKBank`
+- **Self-hosted custom (`NAYM6s/smoooth@main/versions/1.0.0/rules/`):** `Software`, `IPCheck`, `HKBank`
 - **ACL4SSR (`ACL4SSR/ACL4SSR@master/Clash/`):** `Download`, `LocalAreaNetwork`, `BanAD`, `BanProgramAD`, `Ruleset/AI`, `Telegram`, `Ruleset/Twitter`, `Ruleset/Whatsapp`, `Ruleset/GoogleFCM`, `ProxyMedia`, `Apple`, `ProxyGFWlist`, `ChinaMedia`, `ChinaDomain`
 - **blackmatrix7 (`blackmatrix7/ios_rule_script@master/rule/{Clash,Surge,Shadowrocket}/`):** `OpenAI`, `Claude`, `Gemini`, `YouTube`, `Microsoft`, plus Surge/Shadowrocket `Netflix` & `Cryptocurrency`
 - **MetaCubeX (`MetaCubeX/meta-rules-dat@meta/geo/` — Clash/FlClash `.mrs`):** `geosite/category-cryptocurrency.mrs`, `geosite/category-ip-geo-detect.mrs`, `geoip/cn.mrs`

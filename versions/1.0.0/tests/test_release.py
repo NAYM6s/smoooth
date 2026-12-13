@@ -30,7 +30,7 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(publish(self.original, self.root), 3)
 
     def test_unrelated_files_and_idempotence(self):
-        files = [self.root / path for path in ("Clash/private.yml", "Surge/Smoooth0.9.0.conf")]
+        files = [self.root / path for path in ("Clash/private.yml", "Surge/Smoooth-previous.conf")]
         for file in files:
             file.write_bytes(b"private")
         with patch("build.os.replace") as replace:

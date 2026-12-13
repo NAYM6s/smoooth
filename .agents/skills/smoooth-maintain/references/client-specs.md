@@ -9,8 +9,8 @@
 ## FlClash (`FlClash/Smoooth<VER>.js`)
 - `const main = (config) => { ... return config; };` JS override.
 - `tun.device: "FlClash"`, `tun.stack: "gvisor"`, `mtu: 1280`, `sniffer` enabled, `ntp` enabled.
-- Auto-patches `skip-cert-verify: true` for known relay domains (`gomiedns.com`, `gocmydns.com`, `paolu.co`) while keeping self-hosted nodes strict.
-- Dynamically prunes empty region groups via `filterExisting()` and falls back safely to `["DIRECT"]` on empty subscriptions.
+- Preserves the TLS verification settings supplied by the subscription.
+- Prunes empty regions for inline proxies. Provider-backed subscriptions use dynamic filtering. With no usable nodes or providers, core groups fall back to `DIRECT`.
 
 ## Surge iOS & Mac (`Surge/Smoooth<VER>.conf`, `Smoooth<VER>-Local.conf`, `Smoooth<VER>-Routing.dconf`, `Smoooth<VER>-Rules.sgmodule`)
 - Detached Profile mode (recommended, Surge iOS 5.22+ / Mac 6.9+): `Smoooth<VER>-Local.conf` holds only `订阅节点` (`policy-path=<YOUR_SUBSCRIPTION_URL>`) and local `[MITM]` (`enable = false`), loading `[General]`, `[Host]`, 33 `[Proxy Group]`s, and `[Rule]` from remote `Smoooth<VER>-Routing.dconf` via `#!include`.
