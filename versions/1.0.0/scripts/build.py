@@ -1,0 +1,110 @@
+"""Build Smoooth 1.0.0 without cleaning directories or replacing local edits."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import re
+import sys
+from tempfile import TemporaryDirectory
+
+from checks import validate_release
+from render import render
+from settings import CONFIG_NAME, ROOT, VERSION
+
+MANIFEST = "SHA256SUMS"
+
+
+def digest(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
+
+
+def prepare() -> dict[str, bytes]:
+    files = render()
+    validate_release(files)
+    output = {name: text.encode("utf-8") for name, text in sorted(files.items())}
+    output[MANIFEST] = "".join(
+        f"{digest(data)}  {name}\n" for name, data in output.items()
+    ).encode("ascii")
+    return output
+
+
+def _current(root: Path, name: str):
+    path = root
+    if Path(name).is_absolute() or ".." in Path(name).parts:
+        raise ValueError(f"Unsafe output path: {name}")
+    for part in Path(name).parts:
+        path /= part
+        if path.is_symlink():
+            raise ValueError(f"Refusing symlink at {path}")
+    return path.read_bytes() if path.exists() else None
+
+
+def _previous(content: bytes, known: set[str]) -> dict[str, str]:
+    if content is None:
+        return {}
+    entries = {}
+    for line in content.decode("ascii").splitlines():
+        checksum, _, name = line.partition("  ")
+        if name not in known or name in entries or not re.fullmatch("[0-9a-f]{64}", checksum):
+            raise ValueError("Unexpected SHA256SUMS format or entry")
+        entries[name] = checksum
+    if set(entries) != known:
+        raise ValueError("Incomplete SHA256SUMS")
+    return entries
+
+
+def publish(output: dict[str, bytes], root: Path = ROOT, *, check: bool = False) -> int:
+    """Preflight all destinations. Replace changed files atomically, manifest last."""
+    current = {name: _current(root, name) for name in output}
+    changes = [name for name in output if current[name] != output[name]]
+    if not changes:
+        return 0
+    if check:
+        raise ValueError("Missing or stale outputs: " + ", ".join(changes))
+    previous = _previous(current[MANIFEST], set(output) - {MANIFEST})
+    for name in changes:
+        old = current[name]
+        if name != MANIFEST and old is not None and previous.get(name) != digest(old):
+            raise ValueError(f"Refusing to replace a locally modified or unmanaged file: {name}")
+
+    with TemporaryDirectory(prefix=".build-", dir=root) as temp:
+        stage = Path(temp)
+        for name in changes:
+            (stage / name).parent.mkdir(parents=True, exist_ok=True)
+            (stage / name).write_bytes(output[name])
+        committed = []
+        try:
+            for name in changes:
+                if _current(root, name) != current[name]:
+                    raise ValueError(f"Output changed during build: {name}")
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(stage / name, path)
+                committed.append(name)
+        except BaseException:
+            for name in reversed(committed):
+                if current[name] is None:
+                    (root / name).unlink()
+                else:
+                    (stage / name).write_bytes(current[name])
+                    os.replace(stage / name, root / name)
+            raise
+    return len(changes)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify all outputs without writing")
+    args = parser.parse_args()
+    if ROOT.name != VERSION or ROOT.parent.name != "versions":
+        raise ValueError(f"This build belongs in versions/{VERSION}/")
+    output = prepare()
+    changed = publish(output, check=args.check)
+    print(f"{CONFIG_NAME}: {len(output) - 1} artifacts + {MANIFEST}, {changed} files changed")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, KeyError) as exc:
+        sys.exit(f"[FAIL] {exc}")

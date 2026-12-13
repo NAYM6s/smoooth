@@ -1,0 +1,136 @@
+name: Smoooth 1.0.0
+
+'on':
+  push:
+    branches: [main]
+    paths:
+      - 'versions/1.0.0/**'
+      - '.github/workflows/smoooth-1.0.0.yml'
+  pull_request:
+    paths:
+      - 'versions/1.0.0/**'
+      - '.github/workflows/smoooth-1.0.0.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'  # Monday at 08:00 in Shanghai
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: versions/1.0.0
+
+jobs:
+  check:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m pip install -r requirements.txt
+      - name: Reject direct edits or unexpected tracked files in output directories
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -n "$BASE" ]] && git cat-file -e "$BASE^{commit}" 2>/dev/null &&
+             ! git diff --quiet "$BASE" HEAD -- Clash FlClash Surge Shadowrocket rules SHA256SUMS; then
+            python3 scripts/build.py --check
+          fi
+          diff -u <(cut -c 67- SHA256SUMS | sort) <(git ls-files -- Clash FlClash Surge Shadowrocket rules | sort)
+      - name: Build and verify in the disposable checkout
+        run: |
+          python3 scripts/build.py
+          python3 scripts/validate.py
+          python3 -m unittest discover -s tests
+          python3 scripts/build.py --check
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: smoooth-1.0.0
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            versions/1.0.0/SHA256SUMS
+            versions/1.0.0/Clash/Smoooth1.0.0.yml
+            versions/1.0.0/FlClash/Smoooth1.0.0.js
+            versions/1.0.0/Surge/Smoooth1.0.0.conf
+            versions/1.0.0/Surge/Smoooth1.0.0-Local.conf
+            versions/1.0.0/Surge/Smoooth1.0.0-Routing.dconf
+            versions/1.0.0/Surge/Smoooth1.0.0-Rules.sgmodule
+            versions/1.0.0/Shadowrocket/Smoooth1.0.0.conf
+            versions/1.0.0/rules/Clash/HKBank.yaml
+            versions/1.0.0/rules/Clash/IPCheck.yaml
+            versions/1.0.0/rules/Clash/Software.yaml
+            versions/1.0.0/rules/Surge/HKBank.list
+            versions/1.0.0/rules/Surge/IPCheck.list
+            versions/1.0.0/rules/Surge/Software.list
+            versions/1.0.0/rules/Shadowrocket/HKBank.list
+            versions/1.0.0/rules/Shadowrocket/IPCheck.list
+            versions/1.0.0/rules/Shadowrocket/Software.list
+
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: smoooth-1.0.0-main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: smoooth-1.0.0
+          path: ${{ runner.temp }}/release
+      - name: Verify manifest and publish only the versioned outputs
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          outputs=(
+            Clash/Smoooth1.0.0.yml FlClash/Smoooth1.0.0.js Shadowrocket/Smoooth1.0.0.conf
+            Surge/Smoooth1.0.0{.conf,-Local.conf,-Routing.dconf,-Rules.sgmodule}
+            rules/Clash/{HKBank,IPCheck,Software}.yaml
+            rules/{Surge,Shadowrocket}/{HKBank,IPCheck,Software}.list
+          )
+          (
+            cd "$RUNNER_TEMP/release"
+            diff -u <(printf '%s\n' "${outputs[@]}" | sort) <(cut -c 67- SHA256SUMS | sort)
+            sha256sum --strict --check SHA256SUMS
+            cp --parents "${outputs[@]}" SHA256SUMS "$GITHUB_WORKSPACE/versions/1.0.0/"
+          )
+          git add -- "${outputs[@]}" SHA256SUMS
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore: rebuild Smoooth 1.0.0 [skip ci]'
+            git push origin HEAD:main
+          elif [[ -n "$BEFORE" ]] && git diff --quiet "$BEFORE" HEAD -- "${outputs[@]}"; then
+            exit 0
+          fi
+          while read -r digest file; do
+            curl -fsS --max-time 15 --retry 1 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/versions/1.0.0/$file" \
+              || echo "::warning::Could not purge $file"
+          done < SHA256SUMS
+
+  upstream:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/check_upstream.py
