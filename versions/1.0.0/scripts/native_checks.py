@@ -1,7 +1,7 @@
 """Validate active Surge and Shadowrocket directives, including detached profiles."""
 import re
 
-from settings import CONFIG_NAME, REPO_CDN
+from settings import Layout, VERSIONED
 
 _DEFAULTS = {
     "节点选择": "自动选择", "香港银行": "DIRECT", "软件分流": "DIRECT",
@@ -106,7 +106,7 @@ def _groups(client: str, lines: list[str], names: list[str], policies: set[str])
                 _require(opts.get("policy-select-name") == default, f"{where} wrong default")
 
 
-def _rules(client: str, lines: list[str], policies: set[str]) -> list[str]:
+def _rules(client: str, lines: list[str], policies: set[str], layout: Layout) -> list[str]:
     surge = client == "Surge"
     final = "FINAL,漏网之鱼,dns-failed" if surge else "FINAL,漏网之鱼"
     _require(lines and lines[-1] == final, f"{client} missing {final}")
@@ -121,18 +121,18 @@ def _rules(client: str, lines: list[str], policies: set[str]) -> list[str]:
         if kind == "RULE-SET" and not (surge and source == "LAN"):
             _require(source.startswith("https://") and source.endswith(".list") and options == flags,
                      f"{where} invalid remote ruleset")
-            if source.startswith(f"{REPO_CDN}/rules/"):
+            if source.startswith(f"{layout.cdn}/rules/"):
                 custom.append(rule)
-    expected = [",".join(["RULE-SET", f"{REPO_CDN}/rules/{client}/{key}.list", dest, *flags])
+    expected = [",".join(["RULE-SET", f"{layout.cdn}/rules/{client}/{key}.list", dest, *flags])
                 for key, dest in _CUSTOM.items()]
     _require(custom == expected, f"{client} custom ruleset URL, target or priority changed")
     return custom
 
 
-def validate_native(files: dict[str, str], visible_names: list[str]) -> None:
+def validate_native(files: dict[str, str], visible_names: list[str], layout: Layout = VERSIONED) -> None:
     _require(len(set(visible_names)) == len(visible_names) == 33, "Expected 33 visible groups")
     for client in ("Surge", "Shadowrocket"):
-        path = f"{client}/{CONFIG_NAME}.conf"
+        path = f"{client}/{layout.name}.conf"
         profile = _sections(files[path], path)
         _require(set(_LINKED) | {"MITM"} <= profile.keys(), f"{path} missing required sections")
         _require(not profile.get("Proxy"), f"{path} embedded proxies")
@@ -149,15 +149,15 @@ def validate_native(files: dict[str, str], visible_names: list[str]) -> None:
                                   r"\s*update-interval=86400,\s*hidden=true", subscription),
                      "Surge missing hidden subscription placeholder")
         _groups(client, groups, visible_names, policies)
-        custom = _rules(client, profile["Rule"], policies)
+        custom = _rules(client, profile["Rule"], policies, layout)
         if client == "Surge":
-            _detached(files, profile, custom)
+            _detached(files, profile, custom, layout)
 
 
-def _detached(files: dict[str, str], full: dict[str, list[str]], custom: list[str]) -> None:
-    base = f"Surge/{CONFIG_NAME}"
+def _detached(files: dict[str, str], full: dict[str, list[str]], custom: list[str], layout: Layout) -> None:
+    base = f"Surge/{layout.name}"
     remote, local, module = (base + ext for ext in ("-Routing.dconf", "-Local.conf", "-Rules.sgmodule"))
-    url = f"{REPO_CDN}/{remote}"
+    url = f"{layout.cdn}/{remote}"
     _require(files[remote].startswith(f"#!MANAGED-CONFIG {url} interval=86400 strict=false\n"),
              f"{remote} invalid managed URL or interval")
     # Compare parsed directives so validation of the full profile also covers
@@ -170,5 +170,5 @@ def _detached(files: dict[str, str], full: dict[str, list[str]], custom: list[st
     shell.update({"Proxy": [], "MITM": full["MITM"]})
     _require(_sections(files[local], local) == shell, f"{local} invalid private shell or includes")
     urls = [s for s in files[module].splitlines() if s.startswith("#!url=")]
-    _require(urls == [f"#!url={REPO_CDN}/{module}"], f"{module} wrong URL")
+    _require(urls == [f"#!url={layout.cdn}/{module}"], f"{module} wrong URL")
     _require(_sections(files[module], module) == {"Rule": custom}, f"{module} custom rules differ")

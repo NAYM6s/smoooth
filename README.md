@@ -1,12 +1,14 @@
 # Smoooth
 
-Use your own proxy subscription with the configuration for your client.
+**Current release [1.0.0](versions/1.0.0/)** · [Checksums](SHA256SUMS)
 
-| Client | [1.0.0](versions/1.0.0/) |
+Use your own proxy subscription with the configuration for your client. These URLs stay the same across releases. If you use a URL containing `/versions/1.0.0/`, switch once to the matching link below to follow future releases.
+
+| Client | Configuration |
 | --- | --- |
-| Clash / Mihomo / Stash | [YAML override](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/versions/1.0.0/Clash/Smoooth1.0.0.yml) |
-| FlClash | [JS override](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/versions/1.0.0/FlClash/Smoooth1.0.0.js) |
-| Surge | [Detached](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/versions/1.0.0/Surge/Smoooth1.0.0-Local.conf) / [Full](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/versions/1.0.0/Surge/Smoooth1.0.0.conf) |
-| Shadowrocket | [Profile](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/versions/1.0.0/Shadowrocket/Smoooth1.0.0.conf) |
+| Clash / Mihomo / Stash | [YAML override](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Clash/Smoooth.yml) |
+| FlClash | [JS override](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/FlClash/Smoooth.js) |
+| Surge | [Detached](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth-Local.conf) / [Full](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth.conf) |
+| Shadowrocket | [Profile](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Shadowrocket/Smoooth.conf) |
 
-For Surge, download the profile and replace `<YOUR_SUBSCRIPTION_URL>` in a private copy.
+For Surge, replace `<YOUR_SUBSCRIPTION_URL>` in a private copy. The detached profile updates its [routing rules](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth-Routing.dconf) separately. To migrate an existing private copy, update all four `#!include` URLs to that routing file. An optional [rules module](https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth-Rules.sgmodule) is also available.

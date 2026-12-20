@@ -6,7 +6,7 @@ import subprocess
 
 from native_checks import validate_native
 from serialization import load_yaml
-from settings import CONFIG_NAME, REPO_CDN, ROOT
+from settings import Layout, ROOT, VERSIONED
 from sources import dns_keys, read_sources
 
 _CONTROLS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
@@ -61,13 +61,13 @@ def _network(client: str, config: dict, keys: list[str]):
             f"{client}: direct DNS policy mismatch")
 
 
-def _mihomo(files: dict[str, str], keys: list[str]) -> list[str]:
-    text = files[f"Clash/{CONFIG_NAME}.yml"]
+def _mihomo(files: dict[str, str], keys: list[str], layout: Layout) -> list[str]:
+    text = files[f"Clash/{layout.name}.yml"]
     for line in text.splitlines():
         if line.strip().startswith(("filter:", "exclude-filter:")):
             require(line.partition(":")[2].strip().startswith("'"), "Unquoted regex")
     clash = load_yaml(text)
-    fl = run_flclash(files[f"FlClash/{CONFIG_NAME}.js"])
+    fl = run_flclash(files[f"FlClash/{layout.name}.js"])
     for client, config in (("Clash", clash), ("FlClash", fl)):
         _network(client, config, keys)
     groups = clash["proxy-groups"]
@@ -99,13 +99,13 @@ def _mihomo(files: dict[str, str], keys: list[str]) -> list[str]:
         require(target in targets and not rule.lower().startswith("geosite,cn,"), f"Invalid route: {rule}")
     for key, provider in providers.items():
         require("chinamax" not in provider["url"].lower()
-                and provider["path"].startswith(f"./ruleset/{CONFIG_NAME}/"), f"Invalid provider {key}")
+                and provider["path"].startswith(f"./ruleset/{layout.name}/"), f"Invalid provider {key}")
     for key, source in (("hkbank", "HKBank"), ("software", "Software"), ("ipcheck-custom", "IPCheck")):
-        require(providers[key]["url"] == f"{REPO_CDN}/rules/Clash/{source}.yaml", f"Invalid {key} URL")
+        require(providers[key]["url"] == f"{layout.cdn}/rules/Clash/{source}.yaml", f"Invalid {key} URL")
     return names[:-1]
 
 
-def validate_release(files: dict[str, str]):
+def validate_release(files: dict[str, str], layout: Layout = VERSIONED):
     require(len(files) == 16, "Expected 16 output files")
     for path, text in files.items():
         check_public(path, text)
@@ -121,5 +121,5 @@ def validate_release(files: dict[str, str]):
             actual = [line for line in raw.splitlines() if line and not line.startswith("#")]
             expected = [r for r in rows if client == "Surge" or not r.startswith("PROCESS-NAME,")]
             require(actual == expected, f"{client}: incorrect {name} payload")
-    names = _mihomo(files, dns_keys(sources["IPCheck"]))
-    validate_native(files, names)
+    names = _mihomo(files, dns_keys(sources["IPCheck"]), layout)
+    validate_native(files, names, layout)

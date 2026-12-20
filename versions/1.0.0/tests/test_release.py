@@ -11,7 +11,7 @@ from build import MANIFEST, digest, publish
 from checks import check_public, validate_release
 from render import render
 from serialization import load_yaml
-from settings import CONFIG_NAME
+from settings import CONFIG_NAME, VERSION
 
 
 def candidate(value):
@@ -73,6 +73,30 @@ class PublishTests(unittest.TestCase):
             with self.assertRaisesRegex(OSError, "simulated failure"):
                 publish(self.next, self.root)
         self.assertEqual(publish(self.original, self.root, check=True), 0)
+
+    def test_both_trees_checked_before_writing(self):
+        publish(self.original, self.root, versioned=self.original)
+        version = self.root / "versions" / VERSION
+        edited = version / "Clash/current.yml"
+        edited.write_bytes(b"local")
+        with self.assertRaisesRegex(ValueError, "locally modified"):
+            publish(self.next, self.root, versioned=self.next)
+        self.assertEqual(edited.read_bytes(), b"local")
+        self.assertEqual(publish(self.original, self.root, check=True), 0)
+
+    def test_both_trees_roll_back_together(self):
+        publish(self.original, self.root, versioned=self.original)
+        replace = os.replace
+
+        def fail_last(source, target):
+            if target == self.root / "versions" / VERSION / MANIFEST:
+                raise OSError("second manifest")
+            replace(source, target)
+
+        with patch("build.os.replace", side_effect=fail_last):
+            with self.assertRaisesRegex(OSError, "second manifest"):
+                publish(self.next, self.root, versioned=self.next)
+        self.assertEqual(publish(self.original, self.root, versioned=self.original, check=True), 0)
 
     def test_symlink_and_invalid_manifest(self):
         link = self.root / "Clash"

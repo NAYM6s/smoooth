@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Iterator, Union
 
-from settings import CONFIG_NAME, REPO_CDN
+from settings import Layout, VERSIONED
 
 CDN = "https://cdn.jsdelivr.net/gh"
 ACL = f"{CDN}/ACL4SSR/ACL4SSR@master/Clash"
@@ -21,14 +21,14 @@ class RuleSet:
     url: str
     behavior: str = "classical"
 
-    def provider(self) -> dict:
+    def provider(self, layout: Layout = VERSIONED) -> dict:
         extension = self.url.rsplit(".", 1)[-1]
         return {
             "type": "http",
             "behavior": self.behavior,
             "format": {"list": "text", "yaml": "yaml", "mrs": "mrs"}[extension],
             "url": self.url,
-            "path": f"./ruleset/{CONFIG_NAME}/{self.key}.{extension}",
+            "path": f"./ruleset/{layout.name}/{self.key}.{extension}",
             "interval": UPDATE_INTERVAL,
         }
 
@@ -40,11 +40,11 @@ class RuleSet:
         return f"RULE-SET,{self.url},{self.target}{suffix}"
 
 
-def _routes(client: str) -> Iterator[Union[RuleSet, str]]:
+def _routes(client: str, layout: Layout) -> Iterator[Union[RuleSet, str]]:
     """Keep regional overrides before broad lists. FlClash shares the Clash table."""
     clash = client == "Clash"
     ext = "yaml" if clash else "list"
-    local = f"{REPO_CDN}/rules/{client}"
+    local = f"{layout.cdn}/rules/{client}"
 
     def bm7(name: str) -> str:
         return f"{BM7}/{client}/{name}/{name}.{ext}"
@@ -134,10 +134,10 @@ def _routes(client: str) -> Iterator[Union[RuleSet, str]]:
         yield "FINAL,漏网之鱼,dns-failed" if client == "Surge" else "FINAL,漏网之鱼"
 
 
-def _compiled(client, embedded):
+def _compiled(client, embedded, layout):
     """For local imports, expand just the project's own lists in their original slots."""
-    for route in _routes(client):
-        if embedded is None or not isinstance(route, RuleSet) or not route.url.startswith(REPO_CDN + "/"):
+    for route in _routes(client, layout):
+        if embedded is None or not isinstance(route, RuleSet) or not route.url.startswith(layout.cdn + "/"):
             yield route
             continue
         name = route.url.rsplit("/", 1)[1].split(".")[0]
@@ -148,28 +148,28 @@ def _compiled(client, embedded):
             yield ",".join([kind, value, route.target, *flags])
 
 
-def clash_providers(embedded=None) -> dict[str, dict]:
+def clash_providers(embedded=None, layout: Layout = VERSIONED) -> dict[str, dict]:
     providers = {}
-    for route in _compiled("Clash", embedded):
+    for route in _compiled("Clash", embedded, layout):
         if isinstance(route, RuleSet):
             if route.key in providers:
                 raise ValueError(f"Duplicate provider key: {route.key}")
-            providers[route.key] = route.provider()
+            providers[route.key] = route.provider(layout)
     return providers
 
 
-def clash_rules(embedded=None) -> list[str]:
-    return [r.rule("Clash") if isinstance(r, RuleSet) else r for r in _compiled("Clash", embedded)]
+def clash_rules(embedded=None, layout: Layout = VERSIONED) -> list[str]:
+    return [r.rule("Clash") if isinstance(r, RuleSet) else r for r in _compiled("Clash", embedded, layout)]
 
 
-def native_rules(client: str, embedded=None) -> str:
+def native_rules(client: str, embedded=None, layout: Layout = VERSIONED) -> str:
     if client not in ("Surge", "Shadowrocket"):
         raise ValueError(f"Unsupported native client: {client}")
-    return "\n".join(r.rule(client) if isinstance(r, RuleSet) else r for r in _compiled(client, embedded))
+    return "\n".join(r.rule(client) if isinstance(r, RuleSet) else r for r in _compiled(client, embedded, layout))
 
 
-def module_rules() -> str:
+def module_rules(layout: Layout = VERSIONED) -> str:
     return "\n".join(
-        r.rule("Surge") for r in _routes("Surge")
-        if isinstance(r, RuleSet) and r.url.startswith(f"{REPO_CDN}/rules/Surge/")
+        r.rule("Surge") for r in _routes("Surge", layout)
+        if isinstance(r, RuleSet) and r.url.startswith(f"{layout.cdn}/rules/Surge/")
     )

@@ -5,10 +5,24 @@ name: Smoooth 1.0.0
     branches: [main]
     paths:
       - 'versions/1.0.0/**'
+      - 'Clash/**'
+      - 'FlClash/**'
+      - 'Surge/**'
+      - 'Shadowrocket/**'
+      - 'rules/**'
+      - 'SHA256SUMS'
+      - 'README.md'
       - '.github/workflows/smoooth-1.0.0.yml'
   pull_request:
     paths:
       - 'versions/1.0.0/**'
+      - 'Clash/**'
+      - 'FlClash/**'
+      - 'Surge/**'
+      - 'Shadowrocket/**'
+      - 'rules/**'
+      - 'SHA256SUMS'
+      - 'README.md'
       - '.github/workflows/smoooth-1.0.0.yml'
   workflow_dispatch:
   schedule:
@@ -16,6 +30,16 @@ name: Smoooth 1.0.0
 
 permissions:
   contents: read
+
+env:
+  VERSION: '1.0.0'
+  # The legacy tree adds the version after Smoooth in client filenames only.
+  OUTPUTS: >-
+    Clash/Smoooth.yml FlClash/Smoooth.js Shadowrocket/Smoooth.conf
+    Surge/Smoooth.conf Surge/Smoooth-Local.conf Surge/Smoooth-Routing.dconf Surge/Smoooth-Rules.sgmodule
+    rules/Clash/HKBank.yaml rules/Clash/IPCheck.yaml rules/Clash/Software.yaml
+    rules/Surge/HKBank.list rules/Surge/IPCheck.list rules/Surge/Software.list
+    rules/Shadowrocket/HKBank.list rules/Shadowrocket/IPCheck.list rules/Shadowrocket/Software.list
 
 defaults:
   run:
@@ -38,45 +62,41 @@ jobs:
         with:
           node-version: '22'
       - run: python3 -m pip install -r requirements.txt
-      - name: Reject direct edits or unexpected tracked files in output directories
+      - name: Check both sets of generated files if either was edited
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          managed=(Clash FlClash Surge Shadowrocket rules SHA256SUMS)
           if [[ -n "$BASE" ]] && git cat-file -e "$BASE^{commit}" 2>/dev/null &&
-             ! git diff --quiet "$BASE" HEAD -- Clash FlClash Surge Shadowrocket rules SHA256SUMS; then
+             ! git diff --quiet "$BASE" HEAD -- "${managed[@]}" "${managed[@]/#/../../}"; then
             python3 scripts/build.py --check
           fi
-          diff -u <(cut -c 67- SHA256SUMS | sort) <(git ls-files -- Clash FlClash Surge Shadowrocket rules | sort)
       - name: Build and verify in the disposable checkout
         run: |
           python3 scripts/build.py
           python3 scripts/validate.py
           python3 -m unittest discover -s tests
           python3 scripts/build.py --check
+      - name: Check tracked paths and stage only the public outputs
+        run: |
+          for version in '' "$VERSION"; do
+            prefix=${version:+versions/$version/}
+            read -ra files <<< "${OUTPUTS//Smoooth/Smoooth$version}"
+            (
+              cd "$GITHUB_WORKSPACE/$prefix"
+              diff -u <(printf '%s\n' "${files[@]}" SHA256SUMS | sort) \
+                <(git ls-files -- Clash FlClash Surge Shadowrocket rules SHA256SUMS | sort)
+              mkdir -p "$RUNNER_TEMP/release/$prefix"
+              cp --parents "${files[@]}" SHA256SUMS "$RUNNER_TEMP/release/$prefix"
+            )
+          done
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           name: smoooth-1.0.0
           retention-days: 1
           if-no-files-found: error
-          path: |
-            versions/1.0.0/SHA256SUMS
-            versions/1.0.0/Clash/Smoooth1.0.0.yml
-            versions/1.0.0/FlClash/Smoooth1.0.0.js
-            versions/1.0.0/Surge/Smoooth1.0.0.conf
-            versions/1.0.0/Surge/Smoooth1.0.0-Local.conf
-            versions/1.0.0/Surge/Smoooth1.0.0-Routing.dconf
-            versions/1.0.0/Surge/Smoooth1.0.0-Rules.sgmodule
-            versions/1.0.0/Shadowrocket/Smoooth1.0.0.conf
-            versions/1.0.0/rules/Clash/HKBank.yaml
-            versions/1.0.0/rules/Clash/IPCheck.yaml
-            versions/1.0.0/rules/Clash/Software.yaml
-            versions/1.0.0/rules/Surge/HKBank.list
-            versions/1.0.0/rules/Surge/IPCheck.list
-            versions/1.0.0/rules/Surge/Software.list
-            versions/1.0.0/rules/Shadowrocket/HKBank.list
-            versions/1.0.0/rules/Shadowrocket/IPCheck.list
-            versions/1.0.0/rules/Shadowrocket/Software.list
+          path: ${{ runner.temp }}/release/
 
   publish:
     needs: check
@@ -84,7 +104,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    concurrency: smoooth-1.0.0-main
+    concurrency: smoooth-main
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,35 +113,35 @@ jobs:
         with:
           name: smoooth-1.0.0
           path: ${{ runner.temp }}/release
-      - name: Verify manifest and publish only the versioned outputs
+      - name: Verify both manifests and publish stable and versioned files together
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          outputs=(
-            Clash/Smoooth1.0.0.yml FlClash/Smoooth1.0.0.js Shadowrocket/Smoooth1.0.0.conf
-            Surge/Smoooth1.0.0{.conf,-Local.conf,-Routing.dconf,-Rules.sgmodule}
-            rules/Clash/{HKBank,IPCheck,Software}.yaml
-            rules/{Surge,Shadowrocket}/{HKBank,IPCheck,Software}.list
-          )
-          (
-            cd "$RUNNER_TEMP/release"
-            diff -u <(printf '%s\n' "${outputs[@]}" | sort) <(cut -c 67- SHA256SUMS | sort)
-            sha256sum --strict --check SHA256SUMS
-            cp --parents "${outputs[@]}" SHA256SUMS "$GITHUB_WORKSPACE/versions/1.0.0/"
-          )
-          git add -- "${outputs[@]}" SHA256SUMS
+          paths=()
+          for version in '' "$VERSION"; do
+            prefix=${version:+versions/$version/}
+            read -ra files <<< "${OUTPUTS//Smoooth/Smoooth$version}"
+            (
+              cd "$RUNNER_TEMP/release/$prefix"
+              diff -u <(printf '%s\n' "${files[@]}" | sort) <(cut -c 67- SHA256SUMS | sort)
+              sha256sum --strict --check SHA256SUMS
+              cp --parents "${files[@]}" SHA256SUMS "$GITHUB_WORKSPACE/$prefix"
+            )
+            paths+=("${files[@]/#/$prefix}" "${prefix}SHA256SUMS")
+          done
+          git -C "$GITHUB_WORKSPACE" add -- "${paths[@]}"
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m 'chore: rebuild Smoooth 1.0.0 [skip ci]'
             git push origin HEAD:main
-          elif [[ -n "$BEFORE" ]] && git diff --quiet "$BEFORE" HEAD -- "${outputs[@]}"; then
+          elif [[ -n "$BEFORE" ]] && git -C "$GITHUB_WORKSPACE" diff --quiet "$BEFORE" HEAD -- "${paths[@]}"; then
             exit 0
           fi
-          while read -r digest file; do
-            curl -fsS --max-time 15 --retry 1 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/versions/1.0.0/$file" \
+          for file in "${paths[@]}"; do
+            curl -fsS --max-time 15 --retry 1 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/$file" \
               || echo "::warning::Could not purge $file"
-          done < SHA256SUMS
+          done
 
   upstream:
     if: github.event_name == 'schedule'
