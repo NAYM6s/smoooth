@@ -1,10 +1,10 @@
-name: Smoooth 1.0.0
+name: Smoooth 1.1.0
 
 'on':
   push:
     branches: [main]
     paths:
-      - 'versions/1.0.0/**'
+      - 'versions/1.1.0/**'
       - 'Clash/**'
       - 'FlClash/**'
       - 'Surge/**'
@@ -12,10 +12,10 @@ name: Smoooth 1.0.0
       - 'rules/**'
       - 'SHA256SUMS'
       - 'README.md'
-      - '.github/workflows/smoooth-1.0.0.yml'
+      - '.github/workflows/smoooth-1.1.0.yml'
   pull_request:
     paths:
-      - 'versions/1.0.0/**'
+      - 'versions/1.1.0/**'
       - 'Clash/**'
       - 'FlClash/**'
       - 'Surge/**'
@@ -23,7 +23,7 @@ name: Smoooth 1.0.0
       - 'rules/**'
       - 'SHA256SUMS'
       - 'README.md'
-      - '.github/workflows/smoooth-1.0.0.yml'
+      - '.github/workflows/smoooth-1.1.0.yml'
   workflow_dispatch:
   schedule:
     - cron: '0 0 * * 1'  # Monday at 08:00 in Shanghai
@@ -32,8 +32,8 @@ permissions:
   contents: read
 
 env:
-  VERSION: '1.0.0'
-  # The legacy tree adds the version after Smoooth in client filenames only.
+  VERSION: '1.1.0'
+  # The versioned tree adds the version after Smoooth in client filenames only.
   OUTPUTS: >-
     Clash/Smoooth.yml FlClash/Smoooth.js Shadowrocket/Smoooth.conf
     Surge/Smoooth.conf Surge/Smoooth-Local.conf Surge/Smoooth-Routing.dconf Surge/Smoooth-Rules.sgmodule
@@ -44,7 +44,7 @@ env:
 defaults:
   run:
     shell: bash
-    working-directory: versions/1.0.0
+    working-directory: versions/1.1.0
 
 jobs:
   check:
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          name: smoooth-1.0.0
+          name: smoooth-1.1.0
           retention-days: 1
           if-no-files-found: error
           path: ${{ runner.temp }}/release/
@@ -111,7 +111,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
-          name: smoooth-1.0.0
+          name: smoooth-1.1.0
           path: ${{ runner.temp }}/release
       - name: Verify both manifests and publish stable and versioned files together
         env:
@@ -133,7 +133,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'chore: rebuild Smoooth 1.0.0 [skip ci]'
+            git commit -m 'chore: rebuild Smoooth 1.1.0 [skip ci]'
             git push origin HEAD:main
           elif [[ -n "$BEFORE" ]] && git -C "$GITHUB_WORKSPACE" diff --quiet "$BEFORE" HEAD -- "${paths[@]}"; then
             exit 0

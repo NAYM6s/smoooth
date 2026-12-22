@@ -1,0 +1,30 @@
+# Changelog
+
+## [1.1.0](versions/1.1.0/) · 2026-12-22
+
+The [stable downloads](README.md) keep their existing URLs. The 33 visible policy groups keep their order and default exits. All four profiles route only the exact host `robinfrontend-pa.googleapis.com` to Google Gemini ahead of the general AI and proxy lists. Other Google APIs keep their existing rules.
+
+### FlClash
+
+- For FlClash 0.9.7, remove the obsolete TUN address and redundant redirect setting. Drop the unsupported `xudp` field on inline AnyTLS nodes while preserving TLS settings, VLESS options and the source subscription. Nodes downloaded separately by a provider are outside the JS override.
+- With no usable inline nodes and no provider, proxy-first groups and the DNS selector now reject connections. Direct-first policies keep their defaults. Partially populated inline subscriptions still omit empty regions.
+- Dynamic providers keep native filtering. Cores supporting `empty-fallback` reject traffic to an empty group. Select a populated region or refresh the subscription to restore access.
+
+### Surge
+
+- The first [LAN rule](https://manual.nssurge.com/rules/ruleset.html) uses `no-resolve`. Public names that match a domain rule no longer need a lookup for that LAN check. Unmatched names still reach a second LAN check before the China IP and final rules. A private hostname covered by a higher-priority domain rule follows that rule.
+- Use the global proxy test URL. The [optional macOS check](versions/1.1.0/README.md#verify-surge-on-macos) reports missing resources, empty selections, unexpected direct fallback and early LAN lookups. [Surge can use DIRECT for an empty group](https://manual.nssurge.com/policy-groups/overview.html). The check reports the problem without changing live traffic.
+
+### Probe timing and network settings
+
+FlClash and Surge use 600 seconds instead of 300 for automatic and regional latency tests. FlClash's hidden DNS selector uses 900 seconds. Longer intervals reduce repeated probes and can delay detection of a slow node. The switching thresholds and the 24-hour ruleset refresh interval stay unchanged. Client IPv6 settings remain disabled. System IPv6 routes outside the tunnel require a separate check.
+
+### Upgrade and rollback
+
+Refresh the FlClash override or the detached Surge routing file. For a private full Surge profile, merge the new General, Proxy Group and Rule settings into a copy while keeping the private subscription and certificates local. Updating only the custom rules module does not update the main policy groups or LAN rules.
+
+To roll back, select the [1.0.0 JS](versions/1.0.0/FlClash/Smoooth1.0.0.js) or restore the previous private Surge configuration. For a detached setup, use all four versioned includes from the [1.0.0 local template](versions/1.0.0/Surge/Smoooth1.0.0-Local.conf). Stable links continue to follow the active release.
+
+## [1.0.0](versions/1.0.0/)
+
+Introduced stable client and ruleset URLs alongside versioned copies. The archived [checksums](versions/1.0.0/SHA256SUMS) cover the pinned files.
