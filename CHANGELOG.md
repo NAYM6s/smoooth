@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.2](versions/1.1.2/) · 2026-12-22
+
+The 19 application and service groups now share the same order across Clash, FlClash, Surge and Shadowrocket. Each keeps its existing default first. The remaining choices follow this order, skipping the default and any unavailable inline regions in FlClash.
+
+United States → Hong Kong → Singapore → Taiwan → Japan → South Korea → Node Selection → Manual Switch
+
+Group-specific options follow the shared choices. The main selector, the 33 visible groups, routing rules and DNS settings are unchanged. Refresh the FlClash override or update and reload the linked Surge profile using the [existing URLs](README.md). [1.1.1](versions/1.1.1/) retains the previous order.
+
 ## [1.1.1](versions/1.1.1/) · 2026-12-22
 
 Google Gemini now defaults to the United States in Clash, FlClash, Surge and Shadowrocket. Taiwan remains the next option. Other policy groups, routing rules and [stable URLs](README.md) are unchanged.

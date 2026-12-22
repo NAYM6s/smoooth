@@ -1,0 +1,91 @@
+"""Offline fixtures for the read-only Surge Mac CLI checks."""
+import io
+import sys
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import check_surge as surge
+
+
+class SurgeRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        self.groups = {
+            name: {"name": name, "selected": "private-node", "options": [{"name": "private-node", "enabled": True}]}
+            for name in surge.GROUPS
+        }
+        self.resources = [{"type": "ruleset", "ready": True} for _ in range(27)]
+        self.resources.append({"type": "policy-group", "ready": True})
+        self.responses = {
+            ("status",): {"profile": "Smoooth-private-name", "mode": "rule"},
+            ("external-resource", "list"): {"defines": self.resources},
+            ("policy-group", "list"): {"groups": list(self.groups.values())},
+        }
+        for host, target in surge.PROBES.items():
+            policy = "DIRECT" if target == "局域网" else "private-node"
+            self.responses["rule", "explain", host] = {
+                "steps": [{"group": target, "selected": policy}], "notes": [], "final": policy,
+            }
+
+    def verify(self, expected):
+        with redirect_stdout(io.StringIO()) as output:
+            result = surge.check(lambda *args: self.responses[args])
+        text = output.getvalue()
+        self.assertNotIn("private", text)
+        self.assertEqual(result, expected, text)
+        return text
+
+    def test_ready(self):
+        self.assertNotIn("[WARN]", self.verify(0))
+
+    def test_renamed_profile_must_have_core_selectors(self):
+        self.responses[("status",)]["profile"] = "private-copy"
+        self.verify(0)
+        self.responses[("policy-group", "list")]["groups"] = []
+        self.assertIn("未识别", self.verify(1))
+
+    def test_mode_and_incomplete_resources(self):
+        self.responses[("status",)]["mode"] = "global"
+        self.resources[0]["ready"] = False
+        self.resources.pop()
+        output = self.verify(1)
+        self.assertIn("[FAIL] Smoooth 规则模式", output)
+        self.assertIn("[FAIL] 规则集就绪 26/27", output)
+        self.assertIn("[FAIL] 订阅就绪 0/0", output)
+
+    def test_empty_region_warns_until_selected(self):
+        self.groups[surge.OTHER]["options"] = []
+        self.assertIn("[WARN] " + surge.OTHER, self.verify(0))
+        self.groups[surge.SELECT].update(selected=surge.OTHER, options=[{"name": surge.OTHER, "enabled": True}])
+        self.assertIn("[FAIL] " + surge.OTHER, self.verify(1))
+
+    def test_empty_core_group_and_disabled_selection(self):
+        self.groups[surge.AUTO]["options"] = []
+        self.groups[surge.MANUAL]["options"][0]["enabled"] = False
+        output = self.verify(1)
+        self.assertIn("[FAIL] " + surge.AUTO, output)
+        self.assertIn("[FAIL] " + surge.MANUAL, output)
+
+    def test_old_rules(self):
+        probe = self.responses["rule", "explain", "robinfrontend-pa.googleapis.com"]
+        probe["steps"][0]["group"] = surge.SELECT
+        probe["notes"] = ["Rule evaluating requires DNS lookup for rule: RULE-SET LAN"]
+        output = self.verify(1)
+        self.assertIn("首跳应为 Google Gemini", output)
+        self.assertIn("提前触发 LAN 解析", output)
+
+    def test_direct_selection_and_fallback(self):
+        probe = self.responses["rule", "explain", "browserleaks.com"]
+        probe["final"] = "DIRECT"
+        self.assertIn("意外回退直连", self.verify(1))
+        probe["steps"][0]["selected"] = "DIRECT"
+        self.assertIn("已选择直连", self.verify(0))
+
+    def test_cli_error_stays_private(self):
+        with patch("check_surge.subprocess.run", side_effect=OSError("private")) as run:
+            with redirect_stderr(io.StringIO()) as error:
+                self.assertEqual(surge.main(["--cli", "/test/surge cli"]), 2)
+        self.assertEqual(run.call_args.args[0], ["/test/surge cli", "--raw", "status"])
+        self.assertNotIn("private", error.getvalue())
