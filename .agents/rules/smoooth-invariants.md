@@ -22,7 +22,7 @@ Follow these non-negotiable constraints on every edit in this repository:
 ## 3. Policy Group Order & Default Exits
 
 - Preserve the exact order of the 33 visible proxy groups unless the user explicitly asks to reorder them.
-- Preserve risk-controlled defaults: `香港银行` -> `DIRECT`, `Broker` -> `🇭🇰 香港节点`, `OpenAI` / `Claude` / `AI平台` -> `🇺🇲 美国节点`, `Google Gemini` / `币圈专用` -> `🇹🇼 台湾节点`, `IP检测` / `漏网之鱼` -> `节点选择`.
+- Preserve risk-controlled defaults: `香港银行` -> `DIRECT`, `Broker` -> `🇭🇰 香港节点`, `OpenAI` / `Claude` / `Google Gemini` / `AI平台` -> `🇺🇲 美国节点`, `币圈专用` -> `🇹🇼 台湾节点`, `IP检测` / `漏网之鱼` -> `节点选择`.
 
 ## 4. Escaping, Syntax & Validation
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1](versions/1.1.1/) · 2026-12-22
+
+Google Gemini now defaults to the United States in Clash, FlClash, Surge and Shadowrocket. Taiwan remains the next option. Other policy groups, routing rules and [stable URLs](README.md) are unchanged.
+
+Refresh the FlClash override or reload the updated Surge linked profile. If the client remembers a previous choice, select the US group once under Google Gemini. To restore the previous default, select Taiwan or use [1.1.0](versions/1.1.0/).
+
 ## [1.1.0](versions/1.1.0/) · 2026-12-22
 
 The [stable downloads](README.md) keep their existing URLs. The 33 visible policy groups keep their order and default exits. All four profiles route only the exact host `robinfrontend-pa.googleapis.com` to Google Gemini ahead of the general AI and proxy lists. Other Google APIs keep their existing rules.
