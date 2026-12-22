@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.3](versions/1.1.3/) · 2026-12-22
+
+Telegram, Twitter, WhatsApp, YouTube, international media and Google FCM now use the same choices as the four AI groups.
+
+United States → Hong Kong → Singapore → Taiwan → Japan → South Korea → Node Selection → Manual Switch
+
+The US group is the default for these ten groups. International media and Google FCM also keep Other Regions at the end. Finance, direct, IP check and catch-all defaults are unchanged. Clients may keep saved selections after refreshing the [stable profiles](README.md). To restore the earlier behavior for the six groups, choose Node Selection or use [1.1.2](versions/1.1.2/).
+
 ## [1.1.2](versions/1.1.2/) · 2026-12-22
 
 The 19 application and service groups now share the same order across Clash, FlClash, Surge and Shadowrocket. Each keeps its existing default first. The remaining choices follow this order, skipping the default and any unavailable inline regions in FlClash.

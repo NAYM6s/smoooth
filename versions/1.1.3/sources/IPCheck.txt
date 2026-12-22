@@ -1,0 +1,21 @@
+# ============================================================
+# IP 与 DNS 泄露检测源规则 (Single Source of Truth)
+# 修改本文件并推送到 main 分支，GitHub Actions 自动同步：
+#   1. 生成 rules/{Clash,Surge,Shadowrocket}/IPCheck.{yaml,list}
+#   2. 将 DOMAIN-SUFFIX / DOMAIN 自动写入 Clash & FlClash 的 dns.nameserver-policy
+# 注意：不要收录 ip.cn / ip138.com 等国内视角测 IP 站，保留其直连对比能力
+# ============================================================
+
+DOMAIN-SUFFIX,browserleaks.com
+DOMAIN-SUFFIX,browserleaks.org
+DOMAIN-SUFFIX,ipleak.net
+DOMAIN-SUFFIX,dnsleaktest.com
+DOMAIN-SUFFIX,whatismyip.com
+DOMAIN-SUFFIX,whoer.net
+DOMAIN-SUFFIX,ping0.cc
+DOMAIN-SUFFIX,ip.skk.moe
+DOMAIN-SUFFIX,ipcheck.ing
+DOMAIN-SUFFIX,ip.sb
+DOMAIN-SUFFIX,ipinfo.io
+DOMAIN-SUFFIX,scamalytics.com
+DOMAIN-SUFFIX,test-ipv6.com
