@@ -1,0 +1,9 @@
+#!name=Smoooth1.1.5 自定义规则同步模块
+#!desc=需要主配置中已有软件分流、IP检测、香港银行三个策略组
+#!system=ios,macos
+#!url=https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/versions/1.1.5/Surge/Smoooth1.1.5-Rules.sgmodule
+
+[Rule]
+RULE-SET,https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/versions/1.1.5/rules/Surge/Software.list,软件分流,no-resolve,update-interval=86400
+RULE-SET,https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/versions/1.1.5/rules/Surge/IPCheck.list,IP检测,no-resolve,update-interval=86400
+RULE-SET,https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/versions/1.1.5/rules/Surge/HKBank.list,香港银行,no-resolve,update-interval=86400

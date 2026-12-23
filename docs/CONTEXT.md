@@ -1,6 +1,6 @@
 # Smoooth 项目背景
 
-当前版本为 [Smoooth 1.1.4](../versions/1.1.4/)。客户端链接见[仓库首页](../README.md)。所有源码、模板、规则和测试都在 `versions/1.1.4/` 下，仓库根目录发布固定链接，版本目录保留原有链接。两套文件分别引用各自的规则和 Surge 路由，各有一份 `SHA256SUMS`。升级时仅由当前版本的构建流程更新根目录，[1.0.0](../versions/1.0.0/)、[1.1.0](../versions/1.1.0/)、[1.1.1](../versions/1.1.1/)、[1.1.2](../versions/1.1.2/) 和 [1.1.3](../versions/1.1.3/) 原目录保留，请勿从归档目录构建，以免覆盖固定链接的内容。详见[更新记录](../CHANGELOG.md)。
+当前版本为 [Smoooth 1.1.5](../versions/1.1.5/)。客户端链接见[仓库首页](../README.md)。所有源码、模板、规则和测试都在 `versions/1.1.5/` 下，仓库根目录发布固定链接，版本目录保留原有链接。两套文件分别引用各自的规则和 Surge 路由，各有一份 `SHA256SUMS`。升级时仅由当前版本的构建流程更新根目录，[1.0.0](../versions/1.0.0/)、[1.1.0](../versions/1.1.0/)、[1.1.1](../versions/1.1.1/)、[1.1.2](../versions/1.1.2/)、[1.1.3](../versions/1.1.3/) 和 [1.1.4](../versions/1.1.4/) 原目录保留，请勿从归档目录构建，以免覆盖固定链接的内容。详见[更新记录](../CHANGELOG.md)。
 
 ## 分流与隐私
 
@@ -8,6 +8,8 @@
 - 顶层「节点选择」和「自动选择」保留给现有规则和 DNS 使用。China Max 与局域网只直连，广告拦截与应用净化默认拒绝。英国节点从其他地区中单独筛出。Shadowrocket 的原生 PROXY 只保留在主选择器和手动选择组。
 - 更新、下载和国内媒体流量命中多地区组时可能消耗代理流量。IP 检测展示所选组的实际出口。已有客户端可能保留手动选择，应通过运行时检查区分默认项和当前选择。
 - `scripts/routing.py` 统一规则优先级。上游包括 ACL4SSR、blackmatrix7、MetaCubeX、forecho 和 onepiece-studio。国内直连采用 ChinaDomain 等规则，避免将 browserleaks.com 和 whatismyip.com 错判为直连。
+- Antigravity 的五个精确域名在通用关键词之前匹配 Google Gemini，其他 Google API 继续沿用原规则。共享的 `signaler-pa.googleapis.com` 只对可识别的 macOS Gemini 主进程使用该策略。Shadowrocket 省略该进程规则。Apple 定位域名 `gspe1-ssl.ls.apple.com` 在 ProxyMedia 之前匹配苹果服务。
+- Gemini 与相关代码接口可通过同一组选择出口。若需固定节点，可在客户端为该组选择「手动选择」并保持节点不变。此手动组由各业务组共享，切换前注意其他引用它的应用。自动测速组仍可能切换节点。
 - `sources/IPCheck.txt` 中的域名同步至 Clash 和 FlClash 的 DNS 策略。国内对照站点保持直连。两个客户端的 DNS 仅监听本机，主备加密 DNS 分组独立。
 - FlClash 保留订阅的 TLS 设置。内联节点按地区筛选并移除空组，内联订阅无可用节点时代理优先组只保留 REJECT。动态代理集合由内核筛选，空组使用 `empty-fallback: REJECT`。Shadowrocket 的自定义列表移除进程规则。
 - Surge 的私人副本保留订阅和证书，远程路由文件只提供公开配置。公开模板默认关闭 MITM。首条 LAN 规则不主动解析域名，域名规则未命中时在 GEOIP 前再检查 LAN。Surge 空组可能直连，加载后可运行 `python3 scripts/check_surge.py` 检查。
@@ -15,6 +17,6 @@
 
 ## 构建与验证
 
-依赖与命令见[构建说明](../versions/1.1.4/README.md)。构建器只更新受管理的文件，遇到本地改动会停止。不要清空目录或手工修改产物。验证器会检查 YAML、正则、控制字符、敏感信息、策略引用及 FlClash 运行结果。
+依赖与命令见[构建说明](../versions/1.1.5/README.md)。构建器只更新受管理的文件，遇到本地改动会停止。不要清空目录或手工修改产物。验证器会检查 YAML、正则、控制字符、敏感信息、策略引用及 FlClash 运行结果。
 
-[GitHub Actions](../.github/workflows/smoooth-1.1.4.yml) 校验发布文件，每周一新加坡时间 08:00 检查外部规则地址。客户端验收还需检查节点加载、出口、DNS 和银行应用分流。
+[GitHub Actions](../.github/workflows/smoooth-1.1.5.yml) 校验发布文件，每周一新加坡时间 08:00 检查外部规则地址。客户端验收还需检查节点加载、出口、DNS 和银行应用分流。

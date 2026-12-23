@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.5](versions/1.1.5/) · 2026-12-23
+
+- Google Gemini now handles five exact Antigravity endpoints before general keyword and proxy rules. These are `daily-cloudcode-pa.googleapis.com`, `aicode.googleapis.com`, `jetski-webchannel.googleapis.com`, `antigravity.google` and `antigravity.googleapis.com`. Shared storage and other Google APIs keep their existing routing.
+- The shared host `signaler-pa.googleapis.com` follows Google Gemini only for the main macOS Gemini executable at `/Applications/Gemini.app/Contents/MacOS/Gemini` in Surge, Clash and FlClash. Shadowrocket omits this process rule.
+- Apple Services takes precedence over the media list for `gspe1-ssl.ls.apple.com` only. Its selected exit remains under user control.
+
+Group choices, DNS and network settings are unchanged. A shared policy keeps related requests together. An automatic group may still change nodes during a session. To hold one exit, choose a specific node in the shared manual selector before starting the session.
+
+Refresh the [stable profile](README.md) or update and reload the linked Surge routing file. The optional custom rules module alone does not carry these changes. Use [1.1.4](versions/1.1.4/) to restore the previous routes.
+
 ## [1.1.4](versions/1.1.4/) · 2026-12-23
 
 All 19 regional selectors from Broker through the catch-all now use the same ten choices in Clash, FlClash, Surge and Shadowrocket. Each keeps its own selection and defaults to the US group.
