@@ -21,8 +21,9 @@ Follow these non-negotiable constraints on every edit in this repository:
 
 ## 3. Policy Group Order & Default Exits
 
-- Preserve the exact order of the 33 visible proxy groups unless the user explicitly asks to reorder them.
-- Preserve risk-controlled defaults: `香港银行` -> `DIRECT`, `Broker` -> `🇭🇰 香港节点`, `OpenAI` / `Claude` / `Google Gemini` / `AI平台` -> `🇺🇲 美国节点`, `币圈专用` -> `🇹🇼 台湾节点`, `IP检测` / `漏网之鱼` -> `节点选择`.
+- Preserve the exact order of the 34 visible proxy groups unless the user explicitly asks to reorder them.
+- Keep the same ten choices in all 19 regional selectors from `Broker` through `漏网之鱼`. Use the US group first, followed by Hong Kong, Singapore, Taiwan, Japan, South Korea, the UK, Other Regions, `手动选择` and `DIRECT`. Keep `China Max`, `局域网`, `广告拦截` and `应用净化` separate.
+- Preserve the top-level `节点选择` for rule and DNS references. Its default remains `自动选择`.
 
 ## 4. Escaping, Syntax & Validation
 

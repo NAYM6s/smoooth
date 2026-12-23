@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.4](versions/1.1.4/) · 2026-12-23
+
+All 19 regional selectors from Broker through the catch-all now use the same ten choices in Clash, FlClash, Surge and Shadowrocket. Each keeps its own selection and defaults to the US group.
+
+United States → Hong Kong → Singapore → Taiwan → Japan → South Korea → United Kingdom → Other Regions → Manual Selection → DIRECT
+
+- The UK has its own group and is excluded from Other Regions. Manual Selection is now named `手动选择`. The main selector remains available for existing rules and DNS. The 19 selectors no longer include the main or automatic selector, or an extra Shadowrocket PROXY entry.
+- The new default includes brokerage, Hong Kong banking, cryptocurrency, Microsoft, Apple, downloads, IP checks, domestic media and catch-all traffic. Large updates can use proxy quota. Choose DIRECT explicitly for any group that should connect directly.
+- Domain and process rules, DNS, the LAN and China direct groups, and the ad blocking groups are unchanged. FlClash omits missing inline regions and rejects proxy-first requests when there are no usable inline nodes or providers.
+- Refresh the FlClash override or update and reload the linked Surge profile using the [stable URLs](README.md). Saved choices may persist. The [Surge check](versions/1.1.4/README.md#verify-surge-on-macos) compares the option order separately from each current selection. [1.1.3](versions/1.1.3/) retains the earlier defaults.
+
 ## [1.1.3](versions/1.1.3/) · 2026-12-22
 
 Telegram, Twitter, WhatsApp, YouTube, international media and Google FCM now use the same choices as the four AI groups.
