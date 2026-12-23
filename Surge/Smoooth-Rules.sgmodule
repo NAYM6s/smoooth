@@ -4,6 +4,6 @@
 #!url=https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/Surge/Smoooth-Rules.sgmodule
 
 [Rule]
-RULE-SET,https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/rules/Surge/Software.list,软件分流,no-resolve,update-interval=86400
 RULE-SET,https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/rules/Surge/IPCheck.list,IP检测,no-resolve,update-interval=86400
 RULE-SET,https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/rules/Surge/HKBank.list,香港银行,no-resolve,update-interval=86400
+RULE-SET,https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/rules/Surge/Software.list,软件分流,no-resolve,update-interval=86400

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.6](versions/1.1.6/) · 2026-12-23
+
+- LAN and IP checks run first. Specific exceptions take priority over finance, advertising and software lists. Software downloads still precede general Apple and Microsoft traffic. Apple location stays with Apple Services and Apple TV stays with international media.
+- Google Gemini handles `antigravity.google` and its subdomains. Four Google API hosts remain exact matches. The former catch-all Antigravity keyword for Claude has been removed.
+- The main selector handles `crashlytics.com` and its subdomains plus the exact host `cdn.optimizely.com`, even when a bank app calls them. Hong Kong banking sites keep their own group.
+- Domestic media precedes the general proxy list. International media handles `bilibili.tv` and its subdomains. The exact host `upos-hz-mirrorakam.akamaized.net` retains the main selector.
+- The new [domain audit](versions/1.1.6/README.md#check-domain-conflicts) compares ordered overlaps and checks first matches on release runs and every Monday. The Surge runtime check covers 25 cases.
+
+Group order, default selections, DNS, IPv6 and UDP settings are unchanged. Refresh the [stable configuration](README.md) or update and reload the linked Surge routing file. The optional custom rules module alone cannot apply all priority changes. Restore [1.1.5](versions/1.1.5/) to revert.
+
 ## [1.1.5](versions/1.1.5/) · 2026-12-23
 
 - Google Gemini now handles five exact Antigravity endpoints before general keyword and proxy rules. These are `daily-cloudcode-pa.googleapis.com`, `aicode.googleapis.com`, `jetski-webchannel.googleapis.com`, `antigravity.google` and `antigravity.googleapis.com`. Shared storage and other Google APIs keep their existing routing.
