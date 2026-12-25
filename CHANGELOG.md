@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.2.0](versions/1.2.0/) · 2026-12-25
+
+- Replaced nine archived AI rule URLs with [project-managed lists](versions/1.2.0/sources/). OpenAI and Claude now use specific Sentry tenants. The OpenAI list no longer claims entire shared services, AS20473 or two legacy IPs. IP-only and shared-host traffic can follow later rules.
+- Added exact Google Gemini overrides for both Gemini web API hosts, Antigravity and NotebookLM. Colab uses dedicated domain rules so Ecolab no longer follows Google Gemini. The two macOS process conditions remain in place.
+- Routed only `h-netflix.online-metrix.net` ahead of the banking SDK suffix. Other tenants keep their banking rules. The domestic comparison sites `ip.cn` and `ip138.com` now precede external IP check lists.
+- Moved Visual Studio downloads, Microsoft packages and the WinGet CDN to software routing. Office CDN remains with Microsoft. These downloads can now consume traffic on a different region or subscription member.
+- Added daily archive, ownership, MRS header and first-match checks, including negative keyword cases and an advisory AI comparison. The [Surge verification tool](versions/1.2.0/README.md#verify-surge-on-macos) now checks 44 cases.
+- Added [optional Microsoft-only Hong Kong trials](versions/1.2.0/README.md#compare-surge-smart-in-private-copies). Standard groups, US-first ordering, automatic testing, DNS, IPv6 and UDP settings are unchanged.
+
+Refresh the [stable files](README.md) and external rules. Detached Surge users should update and reload the linked routing file. Keep private subscription settings local. The standalone rules module still covers only the original three rule families. [1.1.7](versions/1.1.7/) remains available for rollback.
+
 ## [1.1.7](versions/1.1.7/) · 2026-12-25
 
 - Stitch requests to `stitch.googleapis.com` follow Google Gemini across all clients. Only that exact host matches, regardless of which app makes the request.

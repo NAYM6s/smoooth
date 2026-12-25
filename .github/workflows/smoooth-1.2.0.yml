@@ -1,10 +1,10 @@
-name: Smoooth 1.1.7
+name: Smoooth 1.2.0
 
 'on':
   push:
     branches: [main]
     paths:
-      - 'versions/1.1.7/**'
+      - 'versions/1.2.0/**'
       - 'Clash/**'
       - 'FlClash/**'
       - 'Surge/**'
@@ -12,10 +12,10 @@ name: Smoooth 1.1.7
       - 'rules/**'
       - 'SHA256SUMS'
       - 'README.md'
-      - '.github/workflows/smoooth-1.1.7.yml'
+      - '.github/workflows/smoooth-1.2.0.yml'
   pull_request:
     paths:
-      - 'versions/1.1.7/**'
+      - 'versions/1.2.0/**'
       - 'Clash/**'
       - 'FlClash/**'
       - 'Surge/**'
@@ -23,16 +23,16 @@ name: Smoooth 1.1.7
       - 'rules/**'
       - 'SHA256SUMS'
       - 'README.md'
-      - '.github/workflows/smoooth-1.1.7.yml'
+      - '.github/workflows/smoooth-1.2.0.yml'
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 1'  # Monday at 08:00 in Shanghai
+    - cron: '0 0 * * *'  # Daily at 08:00 in Shanghai
 
 permissions:
   contents: read
 
 env:
-  VERSION: '1.1.7'
+  VERSION: '1.2.0'
   # The versioned tree adds the version after Smoooth in client filenames only.
   OUTPUTS: >-
     Clash/Smoooth.yml FlClash/Smoooth.js Shadowrocket/Smoooth.conf
@@ -40,11 +40,14 @@ env:
     rules/Clash/HKBank.yaml rules/Clash/IPCheck.yaml rules/Clash/Software.yaml
     rules/Surge/HKBank.list rules/Surge/IPCheck.list rules/Surge/Software.list
     rules/Shadowrocket/HKBank.list rules/Shadowrocket/IPCheck.list rules/Shadowrocket/Software.list
+    rules/Clash/OpenAI.yaml rules/Clash/Claude.yaml rules/Clash/Gemini.yaml
+    rules/Surge/OpenAI.list rules/Surge/Claude.list rules/Surge/Gemini.list
+    rules/Shadowrocket/OpenAI.list rules/Shadowrocket/Claude.list rules/Shadowrocket/Gemini.list
 
 defaults:
   run:
     shell: bash
-    working-directory: versions/1.1.7
+    working-directory: versions/1.2.0
 
 jobs:
   check:
@@ -93,7 +96,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          name: smoooth-1.1.7
+          name: smoooth-1.2.0
           retention-days: 1
           if-no-files-found: error
           path: ${{ runner.temp }}/release/
@@ -110,17 +113,17 @@ jobs:
           python-version: '3.12'
       - run: python3 -m pip install -r requirements.txt
       - name: Audit domain overlaps and first matches
-        run: python3 scripts/check_conflicts.py --report "$RUNNER_TEMP/overlaps.txt"
+        run: python3 scripts/check_conflicts.py --compare-ai --report "$RUNNER_TEMP/overlaps.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: smoooth-1.1.7-overlaps
+          name: smoooth-1.2.0-overlaps
           retention-days: 14
           if-no-files-found: warn
           path: ${{ runner.temp }}/overlaps.txt
 
   publish:
-    needs: [check, conflicts]
+    needs: [check, conflicts, upstream]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
@@ -132,7 +135,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
-          name: smoooth-1.1.7
+          name: smoooth-1.2.0
           path: ${{ runner.temp }}/release
       - name: Verify both manifests and publish stable and versioned files together
         env:
@@ -154,7 +157,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'chore: rebuild Smoooth 1.1.7 [skip ci]'
+            git commit -m 'chore: rebuild Smoooth 1.2.0 [skip ci]'
             git push origin HEAD:main
           elif [[ -n "$BEFORE" ]] && git -C "$GITHUB_WORKSPACE" diff --quiet "$BEFORE" HEAD -- "${paths[@]}"; then
             exit 0
@@ -165,8 +168,8 @@ jobs:
           done
 
   upstream:
-    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:

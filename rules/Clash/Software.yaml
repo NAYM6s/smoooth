@@ -6,6 +6,9 @@ payload:
   - DOMAIN,update.code.visualstudio.com
   - DOMAIN,vscode.download.prss.microsoft.com
   - DOMAIN,download.microsoft.com
+  - DOMAIN,download.visualstudio.microsoft.com
+  - DOMAIN,packages.microsoft.com
+  - DOMAIN,cdn.winget.microsoft.com
   - DOMAIN,ntservicepack.microsoft.com
   - DOMAIN,swcdn.apple.com
   - DOMAIN,updates-cdn.cdn-apple.com
