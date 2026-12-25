@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.7](versions/1.1.7/) · 2026-12-25
+
+- Stitch requests to `stitch.googleapis.com` follow Google Gemini across all clients. Only that exact host matches, regardless of which app makes the request.
+- The macOS Gemini executable's requests to `speechs3proto2-pa.googleapis.com` now follow Google Gemini in Surge, Clash and FlClash. Other processes keep the previous routing. Shadowrocket omits the process rule.
+- The 1Password cache host `cache.agilebits.com` follows the main selector alongside the main 1Password site. Other AgileBits hosts retain their existing routes.
+- The [Surge check](versions/1.1.7/README.md#verify-surge-on-macos) now covers 29 cases. The conflict baseline includes four intentional overlaps where the new Gemini rules take priority over generic Google matching.
+
+Group choices, automatic testing, DNS and network settings remain unchanged. Refresh the [stable override or profile](README.md). For detached Surge profiles, update and reload the linked routing file. The custom rules module alone does not include these changes. [1.1.6](versions/1.1.6/) remains available for rollback.
+
 ## [1.1.6](versions/1.1.6/) · 2026-12-23
 
 - LAN and IP checks run first. Specific exceptions take priority over finance, advertising and software lists. Software downloads still precede general Apple and Microsoft traffic. Apple location stays with Apple Services and Apple TV stays with international media.

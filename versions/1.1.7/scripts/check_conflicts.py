@@ -1,0 +1,280 @@
+"""Audit ordered, cross-policy domain overlaps without contacting a proxy or a subscriber."""
+import argparse
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.request import Request, urlopen
+
+from check_surge import PROBES
+from routing import APPLE_LOCATION, GEMINI_PROCESS, GEMINI_SCOPED_HOSTS, RuleSet, _routes, gemini_process_rules
+from serialization import load_yaml
+from settings import ROOT, VERSIONED
+from sources import read_sources
+
+CLIENTS = ("Clash", "Surge", "Shadowrocket")  # FlClash uses the Clash table.
+KINDS = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}
+NON_DOMAIN = {"PROCESS-NAME", "PROCESS-PATH", "IP-CIDR", "IP-CIDR6", "IP-ASN", "URL-REGEX", "USER-AGENT"}
+BASELINE = ROOT / "sources" / "reviewed-overlaps.json"
+
+
+@dataclass(frozen=True)
+class Domain:
+    kind: str
+    value: str
+    source: str
+    target: str
+    process: str = ""
+
+
+def parse_provider(url, text):
+    """Read classical ACL/YAML or MetaCubeX's plain-text companion to a domain MRS."""
+    text = text.lstrip("\ufeff")
+    if url.endswith(".yaml"):
+        data = load_yaml(text)
+        rows = data.get("payload") if isinstance(data, dict) else None
+        if not isinstance(rows, list):
+            raise ValueError(f"{url}: missing YAML payload")
+    else:
+        rows = text.splitlines()
+    parsed = []
+    seen = False
+    for i, row in enumerate(rows, 1):
+        if not isinstance(row, str):
+            raise ValueError(f"{url}:{i}: expected a string")
+        row = row.partition("#")[0].strip()
+        if not row or row.startswith((";", "//")):
+            continue
+        kind, _, rest = row.partition(",")
+        if "/geosite/" in url:
+            if "." not in row.removeprefix("+."):
+                raise ValueError(f"{url}:{i}: expected a geosite domain")
+            kind = "DOMAIN-SUFFIX" if row.startswith("+.") else "DOMAIN"
+            rest = row.removeprefix("+.")
+        value = rest.split(",")[0].strip().lower()
+        if kind in ("DOMAIN", "DOMAIN-SUFFIX"):
+            value = value.removesuffix(".")
+        if not value or kind not in KINDS | NON_DOMAIN:
+            raise ValueError(f"{url}:{i}: invalid or unsupported rule")
+        seen = True
+        if kind in KINDS:
+            if (len(value) > 253 or not re.fullmatch(r"[\w.-]+", value, re.ASCII)
+                    or (kind != "DOMAIN-KEYWORD" and (value.startswith(".") or ".." in value))):
+                raise ValueError(f"{url}:{i}: invalid domain")
+            parsed.append((kind, value))
+    if not seen:
+        raise ValueError(f"{url}: empty ruleset")
+    return parsed
+
+
+def first_policy(rules, host, process=""):
+    host = host.lower().rstrip(".")
+    for rule in rules:
+        if rule.process and process != rule.process:
+            continue
+        if (host == rule.value or (rule.kind == "DOMAIN-SUFFIX" and host.endswith("." + rule.value))
+                or (rule.kind == "DOMAIN-KEYWORD" and rule.value in host)):
+            return rule.target
+    return None
+
+
+def overlaps(rules):
+    """Find both broad-first shadowing and specific-first exceptions, in rule order."""
+    suffixes, exact, keywords = defaultdict(list), defaultdict(list), []
+    for i, rule in enumerate(rules):
+        if rule.kind == "DOMAIN-KEYWORD":
+            keywords.append(i)
+        elif rule.kind == "DOMAIN-SUFFIX":
+            suffixes[rule.value].append(i)
+        else:
+            exact[rule.value].append(i)
+
+    # Walk ancestors of the more specific entry. No all-pairs scan of the large lists.
+    emitted = set()
+    for i, rule in enumerate(rules):
+        candidates = [j for j in keywords if rules[j].value in rule.value]
+        if rule.kind != "DOMAIN-KEYWORD":
+            labels = rule.value.split(".")
+            for k in range(len(labels)):
+                candidates.extend(suffixes.get(".".join(labels[k:]), ()))
+            if rule.kind == "DOMAIN":
+                candidates.extend(exact[rule.value])
+        for j in candidates:
+            other = rules[j]
+            if other.target == rule.target or (rule.process and other.process and rule.process != other.process):
+                continue
+            pair = (rule, other) if i < j else (other, rule)
+            if pair not in emitted:
+                emitted.add(pair)
+                yield pair
+
+
+def provider_url(route):
+    if route.behavior == "ipcidr":
+        return None
+    if route.url.startswith(VERSIONED.cdn + "/"):
+        return None
+    if route.url.endswith(".mrs"):
+        if route.behavior != "domain" or "/geosite/" not in route.url:
+            raise ValueError(f"Missing text equivalent of {route.key}")
+        return route.url[:-4] + ".list"
+    return route.url
+
+
+def fetch(url):
+    # Some CDN edges return an empty .list. Only these two geosite companions
+    # have a verified equivalent YAML payload. A second failure is fatal.
+    fallback = url[:-5] + ".yaml" if "/geosite/" in url and url.endswith(".list") else url
+    for attempt, url in enumerate((url, fallback)):
+        try:
+            with urlopen(Request(url), timeout=20) as reply:
+                if reply.status != 200:
+                    raise ValueError(f"{url}: HTTP {reply.status}")
+                limit = 8 * 1024 * 1024
+                data = reply.read(limit + 1)
+                if len(data) > limit:
+                    raise ValueError(f"{url}: oversized ruleset")
+                return parse_provider(url, data.decode("utf-8-sig"))
+        except (OSError, ValueError):
+            if attempt:
+                raise
+            if url != fallback:
+                print(f"Retrying domain list with {fallback}")
+
+
+def domain_rules(client, routes, providers, local):
+    scoped = {rule: host for host, rule in gemini_process_rules(client).items()}
+    for route in routes:
+        if isinstance(route, RuleSet):
+            if route.behavior == "ipcidr":
+                continue
+            url = provider_url(route)
+            if url is None:
+                rows = (row.split(",")[:2] for row in local[Path(route.url).stem])
+            else:
+                rows = providers[url]
+            for kind, value in rows:
+                if kind in KINDS:
+                    yield Domain(kind, value, route.key, route.target)
+        elif route.startswith("AND,"):
+            if route not in scoped:
+                raise ValueError("Unrecognized conditional domain rule")
+            yield Domain("DOMAIN", scoped[route], "inline", "Google Gemini", GEMINI_PROCESS)
+        else:
+            parts = route.split(",")
+            if parts[0] in KINDS:
+                yield Domain(*parts[:2], "inline", parts[2])
+
+
+# A label explains a reviewed routing decision. It never hides a newly added pair.
+INTENTIONAL = {
+    ("proxymedia", "apple"): "Apple TV precedes general Apple services",
+    ("youtube", "proxymedia"): "Dedicated YouTube service before general media",
+    ("software", "apple"): "System downloads precede Apple services",
+    ("software", "microsoft"): "Software downloads precede Microsoft services",
+    ("inline", "bank-ext"): "Shared third-party hosts before banking",
+    ("inline", "chinamedia"): "International and shared media exceptions",
+    ("inline", "proxymedia"): "Dedicated hosts before general media",
+}
+
+
+def describe(rule):
+    return f"{rule.source} [{rule.target}] {rule.kind},{rule.value}" + (" (Gemini only)" if rule.process else "")
+
+
+def snapshot(pairs):
+    """One fingerprint per ordered pair and set of affected clients, independent of row numbers."""
+    grouped = defaultdict(list)
+    entries = {}
+    for (a, b), clients in pairs.items():
+        label = f"{a.source} [{a.target}] > {b.source} [{b.target}]"
+        detail = f"{','.join(sorted(clients))} | {describe(a)} > {describe(b)}"
+        key = hashlib.sha256(detail.encode()).hexdigest()[:24]
+        note = INTENTIONAL.get((a.source, b.source))
+        if a.source == "proxymedia" and b.source == "apple" and a.value == APPLE_LOCATION:
+            note = "An earlier exact Apple location rule takes priority over both"
+        entries[key] = detail + (f" | {note}" if note else "")
+        grouped[label].append(key)
+    return {k: sorted(v) for k, v in grouped.items()}, entries
+
+
+def probe_failures(client, rules):
+    failures = []
+    probes = [(host, "", want) for host, want in PROBES.items() if want != "局域网"]
+    if client != "Shadowrocket":
+        probes.extend((host, GEMINI_PROCESS, "Google Gemini") for host in GEMINI_SCOPED_HOSTS)
+    for host, process, want in probes:
+        got = first_policy(rules, host, process)
+        if got != want:
+            failures.append(f"{client} {host} expected {want}, got {got}")
+    for host in GEMINI_SCOPED_HOSTS:
+        if first_policy(rules, host, "/usr/bin/curl") == "Google Gemini":
+            failures.append(f"{client} {host} caught an unrelated process")
+    return failures
+
+
+def audit(loader=fetch):
+    tables = {c: list(_routes(c, VERSIONED)) for c in CLIENTS}
+    urls = sorted({url for routes in tables.values() for r in routes
+                   if isinstance(r, RuleSet) and (url := provider_url(r))})
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        providers = dict(zip(urls, pool.map(loader, urls)))
+    print(f"Read {len(urls)} public lists (including domain MRS text equivalents) and local rules.")
+    pairs = defaultdict(set)
+    failures = []
+    local = read_sources()
+    for client, routes in tables.items():
+        rules = list(domain_rules(client, routes, providers, local))
+        found = list(overlaps(rules))
+        for pair in found:
+            pairs[pair].add(client)
+        failures.extend(probe_failures(client, rules))
+        print(f"{client}: {len(rules)} domain rules, {len(found)} cross-policy overlaps")
+    return (*snapshot(pairs), failures)
+
+
+def compare(current, baseline):
+    """Compare membership within a labeled pair, including additions with unchanged counts."""
+    return {key for label, keys in current.items() for key in set(keys) - set(baseline.get(label, []))}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", type=Path, help="Write a detailed text report for manual review")
+    parser.add_argument("--candidate", type=Path, help="Write a proposed snapshot separately for review")
+    args = parser.parse_args(argv)
+    for path in (args.report, args.candidate):
+        if path and path.resolve() == BASELINE.resolve():
+            parser.error("Review changes separately before replacing the checked-in baseline")
+    current, entries, failures = audit()
+    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
+    new = compare(current, baseline)
+    removed = compare(baseline, current)
+    print(f"{len(entries)} distinct ordered pairs, {len(new)} new/changed, {len(removed)} retired.")
+    if args.report:
+        with args.report.open("w", encoding="utf-8") as report:
+            for issue in failures:
+                print("ROUTE", issue, file=report)
+            for key in sorted(entries, key=lambda k: (k not in new, entries[k])):
+                print("NEW" if key in new else "KNOWN", key, entries[key], file=report)
+            for key in sorted(removed):
+                print("RETIRED", key, file=report)
+    if args.candidate:
+        args.candidate.write_text(json.dumps(current, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                                  encoding="utf-8")
+    for issue in failures:
+        print("[FAIL]", issue)
+    for key in sorted(new)[:20]:
+        print("[NEW]", entries[key])
+    return int(bool(new or failures))
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as exc:
+        sys.exit(f"[FAIL] Incomplete conflict audit: {exc}")

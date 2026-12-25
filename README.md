@@ -1,6 +1,6 @@
 # Smoooth
 
-**Current release [1.1.6](versions/1.1.6/)** · [Changelog](CHANGELOG.md) · [Checksums](SHA256SUMS)
+**Current release [1.1.7](versions/1.1.7/)** · [Changelog](CHANGELOG.md) · [Checksums](SHA256SUMS)
 
 Use your own proxy subscription with the configuration for your client. These URLs stay the same across releases. If you use a URL containing `/versions/`, switch once to the matching link below to follow future releases.
 
