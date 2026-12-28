@@ -1,0 +1,13 @@
+# Claude desktop, web, Code, API and artifacts. Keep shared SDKs tenant-specific.
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,anthropic.team
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN,servd-anthropic-website.b-cdn.net
+DOMAIN,o1158394.ingest.us.sentry.io

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](versions/1.2.1/) · 2026-12-28
+
+- Fixed an iQIYI URL expression that FlClash skipped. The [adapted ChinaMedia list](versions/1.2.1/sources/ChinaMedia.flclash.list) retains all 39 rules from [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/524095ad7b655144e210ca1f8a8cd3b742f9bc3d/Clash/ChinaMedia.list) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Embedded ChinaMedia and six project lists in the FlClash JS override, reducing HTTP rule providers from 27 to 20. Refresh the [stable JS override](README.md) for these seven lists. Network interruptions can still affect the remaining downloads.
+- Added [local native parsing checks](versions/1.2.1/README.md#verify-flclash-on-macos) for the override and expanded classical rules. The daily online audit checks snapshot drift and URL regex syntax.
+- Kept the same rule order, exits, DNS, IPv6 and UDP settings. The other clients retain their existing routing. [1.2.0](versions/1.2.0/) remains available for rollback.
+
 ## [1.2.0](versions/1.2.0/) · 2026-12-25
 
 - Replaced nine archived AI rule URLs with [project-managed lists](versions/1.2.0/sources/). OpenAI and Claude now use specific Sentry tenants. The OpenAI list no longer claims entire shared services, AS20473 or two legacy IPs. IP-only and shared-host traffic can follow later rules.
