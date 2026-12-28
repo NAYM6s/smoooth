@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.2](versions/1.2.2/) · 2026-12-28
+
+- Embedded all 22 download rules in the Surge full and detached profiles. Three shorter URL searches reduce unnecessary matching work for BitTorrent and 360. Rule order, the software selector and other clients are unchanged. Adapted from [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/641b39c699024bb2f3815fed2a0e20acae58ab98/Clash/Download.list) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- The standard Surge profile now has 26 external rulesets. The daily audit flags any changes to the upstream download rules for review. Release checks compare [matching behavior and performance](versions/1.2.2/README.md#check-surge-download-performance) against the source snapshot.
+- Refresh and reload the linked routing file or merge the updated rules into a private copy of the full profile. Updating the optional module alone will leave the old download rules in place. [1.2.1](versions/1.2.1/) remains available for rollback.
+
 ## [1.2.1](versions/1.2.1/) · 2026-12-28
 
 - Fixed an iQIYI URL expression that FlClash skipped. The [adapted ChinaMedia list](versions/1.2.1/sources/ChinaMedia.flclash.list) retains all 39 rules from [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/524095ad7b655144e210ca1f8a8cd3b742f9bc3d/Clash/ChinaMedia.list) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

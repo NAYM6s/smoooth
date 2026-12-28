@@ -1,5 +1,5 @@
 const main = (config) => {
-  // Smoooth1.2.1 · FlClash
+  // Smoooth1.2.2 · FlClash
   // https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/FlClash/Smoooth.js
   // ChinaMedia by ACL4SSR, adapted for FlClash (iQIYI character class corrected).
   // https://github.com/ACL4SSR/ACL4SSR/blob/524095ad7b655144e210ca1f8a8cd3b742f9bc3d/Clash/ChinaMedia.list
