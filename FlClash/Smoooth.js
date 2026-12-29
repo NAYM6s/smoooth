@@ -1,5 +1,5 @@
 const main = (config) => {
-  // Smoooth1.2.2 · FlClash
+  // Smoooth1.2.3 · FlClash
   // https://cdn.jsdelivr.net/gh/NAYM6s/smoooth@main/FlClash/Smoooth.js
   // ChinaMedia by ACL4SSR, adapted for FlClash (iQIYI character class corrected).
   // https://github.com/ACL4SSR/ACL4SSR/blob/524095ad7b655144e210ca1f8a8cd3b742f9bc3d/Clash/ChinaMedia.list
@@ -328,6 +328,23 @@ const main = (config) => {
           "DIRECT"
         ],
         "icon": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Large%20blue%20diamond/3D/large_blue_diamond_3d.png"
+      },
+      {
+        "name": "Muse",
+        "type": "select",
+        "proxies": [
+          "🇺🇲 美国节点",
+          "🇭🇰 香港节点",
+          "🇸🇬 狮城节点",
+          "🇹🇼 台湾节点",
+          "🇯🇵 日本节点",
+          "🇰🇷 韩国节点",
+          "🇬🇧 英国节点",
+          "🌍 其他地区",
+          "手动选择",
+          "DIRECT"
+        ],
+        "icon": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Infinity/3D/infinity_3d.png"
       },
       {
         "name": "AI平台",
@@ -1084,8 +1101,13 @@ const main = (config) => {
       "DOMAIN,geminiweb-pa.clients.google.com,Google Gemini",
       "DOMAIN,geminiweb-pa.clients6.google.com,Google Gemini",
       "DOMAIN,notebooklm-pa.googleapis.com,Google Gemini",
+      "DOMAIN,hatch.metaaivm.com,Muse",
+      "DOMAIN,hatch-api.meta.ai,Muse",
+      "DOMAIN,api.meta.ai,Muse",
+      "DOMAIN,meta.graph.meta.com,Muse",
       "AND,((DOMAIN,signaler-pa.googleapis.com),(PROCESS-PATH,/Applications/Gemini.app/Contents/MacOS/Gemini)),Google Gemini",
       "AND,((DOMAIN,speechs3proto2-pa.googleapis.com),(PROCESS-PATH,/Applications/Gemini.app/Contents/MacOS/Gemini)),Google Gemini",
+      "AND,((DOMAIN,graph.facebook.com),(PROCESS-PATH,/Applications/Muse.app/Contents/MacOS/Muse)),Muse",
       "DOMAIN,cache.agilebits.com,节点选择",
       "DOMAIN,gspe1-ssl.ls.apple.com,苹果服务",
       "DOMAIN,h-netflix.online-metrix.net,国外媒体",

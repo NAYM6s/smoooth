@@ -1,10 +1,10 @@
-name: Smoooth 1.2.2
+name: Smoooth 1.2.3
 
 'on':
   push:
     branches: [main]
     paths:
-      - 'versions/1.2.2/**'
+      - 'versions/1.2.3/**'
       - 'Clash/**'
       - 'FlClash/**'
       - 'Surge/**'
@@ -12,10 +12,10 @@ name: Smoooth 1.2.2
       - 'rules/**'
       - 'SHA256SUMS'
       - 'README.md'
-      - '.github/workflows/smoooth-1.2.2.yml'
+      - '.github/workflows/smoooth-1.2.3.yml'
   pull_request:
     paths:
-      - 'versions/1.2.2/**'
+      - 'versions/1.2.3/**'
       - 'Clash/**'
       - 'FlClash/**'
       - 'Surge/**'
@@ -23,7 +23,7 @@ name: Smoooth 1.2.2
       - 'rules/**'
       - 'SHA256SUMS'
       - 'README.md'
-      - '.github/workflows/smoooth-1.2.2.yml'
+      - '.github/workflows/smoooth-1.2.3.yml'
   workflow_dispatch:
   schedule:
     - cron: '0 0 * * *'  # Daily at 08:00 in Shanghai
@@ -32,7 +32,7 @@ permissions:
   contents: read
 
 env:
-  VERSION: '1.2.2'
+  VERSION: '1.2.3'
   # The versioned tree adds the version after Smoooth in client filenames only.
   OUTPUTS: >-
     Clash/Smoooth.yml FlClash/Smoooth.js Shadowrocket/Smoooth.conf
@@ -47,7 +47,7 @@ env:
 defaults:
   run:
     shell: bash
-    working-directory: versions/1.2.2
+    working-directory: versions/1.2.3
 
 jobs:
   check:
@@ -98,7 +98,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          name: smoooth-1.2.2
+          name: smoooth-1.2.3
           retention-days: 1
           if-no-files-found: error
           path: ${{ runner.temp }}/release/
@@ -119,7 +119,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: smoooth-1.2.2-overlaps
+          name: smoooth-1.2.3-overlaps
           retention-days: 14
           if-no-files-found: warn
           path: ${{ runner.temp }}/overlaps.txt
@@ -137,7 +137,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
-          name: smoooth-1.2.2
+          name: smoooth-1.2.3
           path: ${{ runner.temp }}/release
       - name: Verify both manifests and publish stable and versioned files together
         env:
@@ -159,7 +159,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'chore: rebuild Smoooth 1.2.2 [skip ci]'
+            git commit -m 'chore: rebuild Smoooth 1.2.3 [skip ci]'
             git push origin HEAD:main
           elif [[ -n "$BEFORE" ]] && git -C "$GITHUB_WORKSPACE" diff --quiet "$BEFORE" HEAD -- "${paths[@]}"; then
             exit 0

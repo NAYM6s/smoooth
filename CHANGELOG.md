@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.3](versions/1.2.3/) · 2026-12-29
+
+- Added a Muse selector between Google Gemini and AI平台. It uses the same ten choices, starting with the US region. Existing group order, defaults, DNS and transport settings are unchanged.
+- Routed four exact hosts to Muse across all clients. On macOS, Surge and compatible Clash cores also route `graph.facebook.com` to Muse when the process path matches. Other apps and Shadowrocket keep the existing route for that shared host.
+- Added first-match and process checks for Muse. [Upgrade notes](versions/1.2.3/README.md) cover the full and detached profiles, shared manual selection and rollback. These routing changes do not implement WebSocket recovery.
+
 ## [1.2.2](versions/1.2.2/) · 2026-12-28
 
 - Embedded all 22 download rules in the Surge full and detached profiles. Three shorter URL searches reduce unnecessary matching work for BitTorrent and 360. Rule order, the software selector and other clients are unchanged. Adapted from [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/641b39c699024bb2f3815fed2a0e20acae58ab98/Clash/Download.list) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
